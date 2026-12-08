@@ -13,7 +13,17 @@ const tabs = [
 ] as const;
 type Status = (typeof tabs)[number]["key"];
 
-function StatusForm({ id, status, label, className }: { id: number; status: Status; label: string; className: string }) {
+function StatusForm({
+  id,
+  status,
+  label,
+  className,
+}: {
+  id: number;
+  status: Status;
+  label: string;
+  className: string;
+}) {
   return (
     <form action={setReviewStatus}>
       <input type="hidden" name="id" value={id} />
@@ -38,7 +48,11 @@ export default async function AdminReviews({ searchParams }: { searchParams: Pro
       <h1 className="text-3xl">Reviews</h1>
       <div className="flex gap-2 overflow-x-auto">
         {tabs.map((t) => (
-          <Link key={t.key} href={`/admin/reviews?status=${t.key}`} className={`rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap ${status === t.key ? "bg-ink text-white" : "bg-white text-ink"}`}>
+          <Link
+            key={t.key}
+            href={`/admin/reviews?status=${t.key}`}
+            className={`rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap ${status === t.key ? "bg-ink text-white" : "bg-white text-ink"}`}
+          >
             {t.label} ({count(t.key)})
           </Link>
         ))}
@@ -54,17 +68,42 @@ export default async function AdminReviews({ searchParams }: { searchParams: Pro
                   <span className="font-semibold">{r.name}</span>
                   {r.businessName && <span className="text-muted"> · {r.businessName}</span>}
                 </div>
-                <span className="text-sm text-muted">{r.createdAt.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</span>
+                <span className="text-sm text-muted">
+                  {r.createdAt.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
+                </span>
               </div>
-              <div className="mt-2"><Stars rating={r.rating} /></div>
+              <div className="mt-2">
+                <Stars rating={r.rating} />
+              </div>
               <p className="mt-3 whitespace-pre-line">{r.comment}</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {status !== "APPROVED" && <StatusForm id={r.id} status="APPROVED" label="Approve" className={`${small} bg-teal text-white`} />}
-                {status !== "REJECTED" && <StatusForm id={r.id} status="REJECTED" label={status === "APPROVED" ? "Unpublish" : "Reject"} className={`${small} border border-line bg-white`} />}
-                {status !== "PENDING" && <StatusForm id={r.id} status="PENDING" label="Move to waiting" className={`${small} border border-line bg-white`} />}
+                {status !== "APPROVED" && (
+                  <StatusForm id={r.id} status="APPROVED" label="Approve" className={`${small} bg-teal text-white`} />
+                )}
+                {status !== "REJECTED" && (
+                  <StatusForm
+                    id={r.id}
+                    status="REJECTED"
+                    label={status === "APPROVED" ? "Unpublish" : "Reject"}
+                    className={`${small} border border-line bg-white`}
+                  />
+                )}
+                {status !== "PENDING" && (
+                  <StatusForm
+                    id={r.id}
+                    status="PENDING"
+                    label="Move to waiting"
+                    className={`${small} border border-line bg-white`}
+                  />
+                )}
                 <form action={deleteReview}>
                   <input type="hidden" name="id" value={r.id} />
-                  <ConfirmButton message="Delete this review permanently?" className={`${small} bg-red-50 text-red-700 hover:bg-red-100`}>Delete</ConfirmButton>
+                  <ConfirmButton
+                    message="Delete this review permanently?"
+                    className={`${small} bg-red-50 text-red-700 hover:bg-red-100`}
+                  >
+                    Delete
+                  </ConfirmButton>
                 </form>
               </div>
             </li>

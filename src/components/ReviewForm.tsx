@@ -47,22 +47,38 @@ export function ReviewForm() {
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label className="label" htmlFor="r-name">Your name</label>
+          <label className="label" htmlFor="r-name">
+            Your name
+          </label>
           <input id="r-name" name="name" className="input" required maxLength={100} />
           <FieldError msg={e.name} />
         </div>
         <div>
-          <label className="label" htmlFor="r-biz">Business name <span className="font-normal text-graphite">(optional)</span></label>
+          <label className="label" htmlFor="r-biz">
+            Business name <span className="font-normal text-graphite">(optional)</span>
+          </label>
           <input id="r-biz" name="businessName" className="input" maxLength={120} />
         </div>
       </div>
       <div>
-        <label className="label" htmlFor="r-comment">Your review</label>
-        <textarea id="r-comment" name="comment" rows={5} className="input" required maxLength={2000} placeholder="How was working with us?" />
+        <label className="label" htmlFor="r-comment">
+          Your review
+        </label>
+        <textarea
+          id="r-comment"
+          name="comment"
+          rows={5}
+          className="input"
+          required
+          maxLength={2000}
+          placeholder="How was working with us?"
+        />
         <FieldError msg={e.comment} />
       </div>
       <div className="flex flex-wrap items-center gap-4">
-        <button className="btn-primary" disabled={pending}>{pending ? "Sending…" : "Submit review"}</button>
+        <button className="btn-primary" disabled={pending}>
+          {pending ? "Sending…" : "Submit review"}
+        </button>
         <p className="text-sm text-graphite">Reviews are checked before they appear on the site.</p>
       </div>
     </form>

@@ -15,7 +15,9 @@ export function LogoMark({ className = "h-9 w-9", dark = false }: { className?: 
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <span className={`flex items-center gap-2.5 font-grotesk text-[1.28rem] font-bold tracking-[-0.04em] ${light ? "text-paper" : "text-coal"}`}>
+    <span
+      className={`flex items-center gap-2.5 font-grotesk text-[1.28rem] font-bold tracking-[-0.04em] ${light ? "text-paper" : "text-coal"}`}
+    >
       <LogoMark dark={light} />
       <span>WebDoorstep</span>
     </span>

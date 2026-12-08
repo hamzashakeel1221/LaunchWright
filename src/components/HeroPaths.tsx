@@ -10,11 +10,31 @@ export function HeroPaths() {
   return (
     <svg viewBox="0 0 1200 640" preserveAspectRatio="none" className="h-full w-full" aria-hidden="true" fill="none">
       {paths.map((d, i) => (
-        <path key={i} d={d} pathLength={1} className="path-draw" stroke="#141312" strokeOpacity={0.07 + i * 0.012} strokeWidth={1.2} style={{ animationDelay: `${i * 90}ms` }} />
+        <path
+          key={i}
+          d={d}
+          pathLength={1}
+          className="path-draw"
+          stroke="#141312"
+          strokeOpacity={0.07 + i * 0.012}
+          strokeWidth={1.2}
+          style={{ animationDelay: `${i * 90}ms` }}
+        />
       ))}
-      {paths.filter((_, i) => i % 3 === 1).map((d, i) => (
-        <path key={`f${i}`} d={d} pathLength={1} className="path-flow" stroke="#FF4D1A" strokeWidth={2} strokeLinecap="round" style={{ animationDelay: `${-i * 3}s` }} />
-      ))}
+      {paths
+        .filter((_, i) => i % 3 === 1)
+        .map((d, i) => (
+          <path
+            key={`f${i}`}
+            d={d}
+            pathLength={1}
+            className="path-flow"
+            stroke="#FF4D1A"
+            strokeWidth={2}
+            strokeLinecap="round"
+            style={{ animationDelay: `${-i * 3}s` }}
+          />
+        ))}
     </svg>
   );
 }

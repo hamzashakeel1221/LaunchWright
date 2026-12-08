@@ -12,15 +12,12 @@ const compat = new FlatCompat({
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
-    ignores: [
-      "node_modules/**",
-      ".next/**",
-      ".open-next/**",
-      ".wrangler/**",
-      "out/**",
-      "build/**",
-      "next-env.d.ts",
-    ],
+    // Playwright fixtures call a `use` callback that the React hooks rule mistakes for React's use().
+    files: ["tests/e2e/**/*.ts"],
+    rules: { "react-hooks/rules-of-hooks": "off" },
+  },
+  {
+    ignores: ["node_modules/**", ".next/**", ".open-next/**", ".wrangler/**", "out/**", "build/**", "next-env.d.ts"],
   },
 ];
 

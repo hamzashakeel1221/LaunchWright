@@ -1,0 +1,51 @@
+name: Live site security scan (DAST)
+
+# Weekly OWASP ZAP baseline scan + Mozilla Observatory grade of the live website.
+# Set the LIVE_SITE_URL repository variable (Settings > Secrets and variables > Actions > Variables)
+# to your live address, e.g. https://webdoorstep.com
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Site to scan (defaults to the LIVE_SITE_URL variable)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TARGET: ${{ github.event.inputs.url || vars.LIVE_SITE_URL || 'https://webdoorstep.com' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Mozilla Observatory (HTTP headers, cookies, TLS)
+        run: |
+          HOST=$(echo "$TARGET" | sed -E 's#^https?://##; s#/.*$##')
+          RESULT=$(curl -fsS -X POST "https://observatory-api.mdn.mozilla.net/api/v2/scan?host=${HOST}")
+          echo "$RESULT" | jq .
+          GRADE=$(echo "$RESULT" | jq -r .grade)
+          SCORE=$(echo "$RESULT" | jq -r .score)
+          {
+            echo "## Mozilla Observatory: ${GRADE} (${SCORE}/100+)"
+            echo "Full report: $(echo "$RESULT" | jq -r .details_url)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          case "$GRADE" in
+            A+|A|A-|B+|B) ;;
+            *) echo "::error::Observatory grade dropped to $GRADE"; exit 1 ;;
+          esac
+
+      - name: OWASP ZAP baseline scan (passive, safe for production)
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: ${{ env.TARGET }}
+          rules_file_name: .zap/rules.tsv
+          cmd_options: "-a -j"
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: zap-report

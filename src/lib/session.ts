@@ -12,10 +12,9 @@ let cachedKey: Promise<Uint8Array> | null = null;
 function secretKey() {
   if (!cachedKey) {
     const material = `${process.env.SESSION_SECRET ?? ""}|${process.env.DATABASE_URL ?? ""}`;
-    if (material.length < 33) throw new Error("Set SESSION_SECRET (and DATABASE_URL) in the host's environment settings");
-    cachedKey = crypto.subtle
-      .digest("SHA-256", new TextEncoder().encode(material))
-      .then((buf) => new Uint8Array(buf));
+    if (material.length < 33)
+      throw new Error("Set SESSION_SECRET (and DATABASE_URL) in the host's environment settings");
+    cachedKey = crypto.subtle.digest("SHA-256", new TextEncoder().encode(material)).then((buf) => new Uint8Array(buf));
   }
   return cachedKey;
 }
@@ -41,7 +40,8 @@ export async function verifySessionToken(token: string | undefined) {
 
 export const sessionCookieOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
+  // Secure everywhere except a local production build served over plain http (E2E tests).
+  secure: process.env.NODE_ENV === "production" && !(process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("http://"),
   sameSite: "lax" as const,
   path: "/",
   maxAge: MAX_AGE_SECONDS,
