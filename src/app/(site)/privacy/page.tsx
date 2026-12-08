@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <>
       <PageHero eyebrow="Legal" title="Privacy Policy" lead={`Last updated ${updated}. We keep this short and plain.`} crumbs={[{ name: "Home", href: "/" }, { name: "Privacy Policy", href: "/privacy" }]} />
       <section className="pb-24 md:pb-32">
-        <div className="wrap max-w-3xl space-y-8 text-fog [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_a]:text-amber [&_a]:underline [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6">
+        <div className="wrap max-w-3xl space-y-8 text-graphite [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-coal [&_a]:text-signal-ink [&_a]:underline [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6">
           <div>
             <h2>Who we are</h2>
             <p>{site.name} is a website design and development studio. This policy explains what we do with information you share with us. Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>

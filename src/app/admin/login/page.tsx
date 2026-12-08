@@ -11,7 +11,7 @@ export default async function LoginPage() {
   return (
     <main className="grid min-h-screen place-items-center bg-ink px-5 py-12">
       <div className="w-full max-w-sm">
-        <div className="mb-8 flex justify-center"><Logo /></div>
+        <div className="mb-8 flex justify-center"><Logo light /></div>
         <div className="rounded-2xl bg-white p-7 shadow-2xl">
           <h1 className="text-2xl">Admin login</h1>
           <p className="mt-1 mb-6 text-sm text-muted">Sign in to manage projects, reviews and messages.</p>

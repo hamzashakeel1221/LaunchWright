@@ -35,23 +35,23 @@ export default async function ServicePage({ params }: Props) {
       <JsonLd data={[serviceSchema(s), faqSchema(s.faqs), breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: s.name, path }])]} />
       <PageHero eyebrow={s.name} title={s.h1} lead={s.intro} crumbs={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }, { name: s.name, href: path }]}>
         <div className="animate-rise mt-9 flex flex-col gap-3 sm:flex-row [animation-delay:240ms]">
-          <Link href="/contact" data-magnetic className="btn-primary h-14 px-8 text-base">Get a free quote <ArrowRight /></Link>
-          <a href={whatsappLink(`Hi ${site.name}, I'm interested in ${s.name.toLowerCase()}.`)} target="_blank" rel="noopener" className="btn-ghost h-14 px-7 text-base"><WhatsApp className="h-5 w-5 text-[#25D366]" /> Ask on WhatsApp</a>
+          <Link href="/contact" className="btn-primary h-14 px-8 text-base">Get a free quote <ArrowRight /></Link>
+          <a href={whatsappLink(`Hi ${site.name}, I'm interested in ${s.name.toLowerCase()}.`)} target="_blank" rel="noopener" className="btn-outline h-14 px-7 text-base"><WhatsApp className="h-5 w-5 text-[#1f9e57]" /> Ask on WhatsApp</a>
         </div>
       </PageHero>
 
       <section className="pb-20 md:pb-28">
         <div className="wrap">
           <Reveal className="max-w-2xl">
-            <h2 className="text-3xl font-bold sm:text-4xl">Why choose WebDoorstep for {s.name.toLowerCase()}</h2>
+            <h2 className="display-md">Why choose WebDoorstep for {s.name.toLowerCase()}</h2>
           </Reveal>
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
+          <div className="mt-12 grid border-t border-coal md:grid-cols-2">
             {s.points.map((p, i) => (
               <Reveal key={p.title} delay={(i % 2) * 90}>
-                <div data-spotlight className="panel h-full p-6 sm:p-8">
-                  <span className="font-display text-sm font-bold text-amber">0{i + 1}</span>
-                  <h3 className="mt-3 text-xl font-semibold">{p.title}</h3>
-                  <p className="mt-2 text-fog">{p.text}</p>
+                <div className={`h-full border-b border-rule py-8 md:px-8 ${i % 2 === 1 ? "md:border-l" : "md:pl-0"}`}>
+                  <span className="mono text-xs text-signal-ink">0{i + 1}</span>
+                  <h3 className="mt-3 text-[1.45rem] tracking-[-0.03em]">{p.title}</h3>
+                  <p className="mt-2 text-graphite">{p.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -62,23 +62,22 @@ export default async function ServicePage({ params }: Props) {
       <section className="pb-20 md:pb-28">
         <div className="wrap grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
           <Reveal>
-            <div className="ring-glow panel relative h-full overflow-hidden !rounded-[2rem] p-7 sm:p-10">
-              <div className="absolute -top-28 -right-28 h-72 w-72 rounded-full bg-flame/20 blur-3xl" />
-              <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-amber to-flame text-white"><ServiceIcon icon={s.icon} className="h-7 w-7" /></span>
-              <h2 className="relative mt-6 text-3xl font-bold">What&apos;s included</h2>
-              <ul className="relative mt-6 grid gap-3.5 sm:grid-cols-2">
+            <div className="h-full rounded-[2rem] bg-coal p-7 text-paper sm:p-10">
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-signal text-white"><ServiceIcon icon={s.icon} className="h-7 w-7" /></span>
+              <h2 className="mt-6 text-3xl !text-paper">What&apos;s included</h2>
+              <ul className="mt-6 grid gap-x-8 border-t border-paper/15 sm:grid-cols-2">
                 {s.included.map((x) => (
-                  <li key={x} className="flex gap-3"><span className="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-gradient-to-br from-amber to-flame text-white"><Check className="h-3.5 w-3.5" /></span>{x}</li>
+                  <li key={x} className="flex gap-3 border-b border-paper/15 py-3.5"><Check className="mt-1 h-4 w-4 flex-none text-signal" />{x}</li>
                 ))}
-                <li className="flex gap-3 sm:col-span-2"><span className="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-white text-flame"><Check className="h-3.5 w-3.5" /></span><span><strong className="text-amber">Plus 2 months of free maintenance</strong> with every new website.</span></li>
+                <li className="flex gap-3 py-3.5 sm:col-span-2"><Check className="mt-1 h-4 w-4 flex-none text-signal" /><span><strong className="text-signal">Plus 2 months of free maintenance</strong> with every new website.</span></li>
               </ul>
             </div>
           </Reveal>
           <Reveal delay={90}>
-            <div className="panel h-full !rounded-[2rem] p-7 sm:p-10">
+            <div className="h-full rounded-[2rem] border-[1.5px] border-coal p-7 sm:p-10">
               <h2 className="text-2xl font-bold">Perfect for</h2>
               <ul className="mt-6 space-y-3">
-                {s.idealFor.map((x) => <li key={x} className="flex items-center gap-3 text-snow/90"><span className="h-2 w-2 flex-none rounded-full bg-gradient-to-br from-violet to-cyan" />{x}</li>)}
+                {s.idealFor.map((x) => <li key={x} className="flex items-center gap-3"><span className="h-2 w-2 flex-none rounded-[1px] bg-signal" />{x}</li>)}
               </ul>
               <Link href="/contact" className="btn-primary mt-8">Get a free quote <ArrowRight /></Link>
             </div>
@@ -90,7 +89,7 @@ export default async function ServicePage({ params }: Props) {
         <div className="wrap grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
           <Reveal>
             <span className="eyebrow">FAQ</span>
-            <h2 className="text-3xl font-bold sm:text-4xl">{s.name}: common questions</h2>
+            <h2 className="display-md">{s.name}: common questions</h2>
           </Reveal>
           <Reveal delay={80}><Faq items={s.faqs} /></Reveal>
         </div>
@@ -101,10 +100,10 @@ export default async function ServicePage({ params }: Props) {
           <h2 className="text-2xl font-bold sm:text-3xl">More services</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {others.map((o) => (
-              <Link key={o.slug} href={`/services/${o.slug}`} data-spotlight className="group panel flex flex-col p-5 transition-colors hover:border-white/20">
-                <span className="text-amber"><ServiceIcon icon={o.icon} /></span>
-                <span className="mt-4 font-semibold text-white">{o.name}</span>
-                <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm text-fog transition-all group-hover:gap-2 group-hover:text-amber">View <ArrowRight /></span>
+              <Link key={o.slug} href={`/services/${o.slug}`} className="group panel lift flex flex-col p-5">
+                <span className="text-signal"><ServiceIcon icon={o.icon} /></span>
+                <span className="mt-4 font-semibold text-coal">{o.name}</span>
+                <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm text-graphite transition-all group-hover:gap-2 group-hover:text-coal">View <ArrowRight /></span>
               </Link>
             ))}
           </div>

@@ -20,18 +20,18 @@ export default async function ProjectsPage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Our work", path: "/projects" }])} />
       <PageHero
         eyebrow="Our work"
-        title={<>Websites we&apos;ve <span className="text-gradient">designed &amp; built</span></>}
+        title={<>Websites we&apos;ve <span className="serif-accent text-signal">designed &amp; built.</span></>}
         lead={projects.some((p) => p.isSample) ? "Projects marked “Sample” are designs we made to show our work. They are not client websites." : "A selection of websites we have designed and built, each one fast, mobile-friendly and made to bring in customers."}
         crumbs={[{ name: "Home", href: "/" }, { name: "Our work", href: "/projects" }]}
       />
       <section className="pb-24 md:pb-32">
         <div className="wrap">
           {projects.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {projects.map((p, i) => <Reveal key={p.slug} delay={(i % 3) * 80}><ProjectCard p={p} /></Reveal>)}
+            <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {projects.map((p, i) => <Reveal key={p.slug} delay={(i % 3) * 80}><ProjectCard p={p} index={i} /></Reveal>)}
             </div>
           ) : (
-            <div className="panel p-10 text-center text-fog">New projects are being added. Check back soon.</div>
+            <div className="border-y border-coal py-14 text-center text-graphite">New projects are being added. Check back soon.</div>
           )}
         </div>
       </section>
