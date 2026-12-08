@@ -23,4 +23,14 @@
   "vars": { "ADMIN_EMAIL": "hamzashakeel16829@gmail.com" },
   // Keep variables and secrets set in the Cloudflare dashboard on every deploy.
   "keep_vars": true,
+  // Branch/PR previews (`npx wrangler preview` in Workers Builds). Previews inherit nothing
+  // from production except assets, placement and compatibility settings.
+  // - Never put passwords or URLs with credentials here: set them as Previews Base *secrets*
+  //   (dashboard → Settings → Variables and secrets → Previews Base, type "Secret", or
+  //   `npx wrangler preview base-config secret put NAME`).
+  // - No service bindings on purpose: WORKER_SELF_REFERENCE would point a preview at the
+  //   production worker.
+  "previews": {
+    "vars": { "ADMIN_EMAIL": "hamzashakeel16829@gmail.com" },
+  },
 }

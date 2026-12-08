@@ -37,6 +37,7 @@ npm run dev                   # http://localhost:3000  (admin at /admin)
 2. **Website:** in the [Cloudflare dashboard](https://dash.cloudflare.com) open _Workers & Pages → Create → Import a repository_ and pick this repository.
    - Build command: `npm run cf-build` (creates/updates the tables, then builds)
    - Deploy command: `npx wrangler deploy`
+   - Preview command (non-production branches): `npx wrangler preview` — uses the `previews` block in `wrangler.jsonc`. Put preview passwords and database URLs in the dashboard's _Previews Base_ tab as **Secrets**, never as plain variables.
 3. Add `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (or `ADMIN_PASSWORD_HASH`) and `SESSION_SECRET` twice: as **build variables** (the build runs migrations) and as **variables and secrets** of the Worker (used at runtime).
 4. When you buy a domain, add it under the Worker's _Settings → Domains & Routes_.
 
