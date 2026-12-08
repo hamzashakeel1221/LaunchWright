@@ -22,8 +22,8 @@ eval "$(node -e '
   const u = new URL(raw);
   const q = (s) => "'"'"'" + String(s).replace(/'"'"'/g, "'"'"'\\'"'"''"'"'") + "'"'"'";
   let db = decodeURIComponent(u.pathname.slice(1));
-  if (u.hostname.endsWith("tidbcloud.com") && (!db || ["sys","mysql","information_schema","performance_schema"].includes(db.toLowerCase()))) db = "test";
-  const tls = u.hostname.endsWith("tidbcloud.com") || /ssl/i.test(u.search);
+  if ((u.hostname === "tidbcloud.com" || u.hostname.endsWith(".tidbcloud.com")) && (!db || ["sys","mysql","information_schema","performance_schema"].includes(db.toLowerCase()))) db = "test";
+  const tls = (u.hostname === "tidbcloud.com" || u.hostname.endsWith(".tidbcloud.com")) || /ssl/i.test(u.search);
   console.log(`DB_HOST=${q(u.hostname)} DB_PORT=${q(u.port || 3306)} DB_USER=${q(decodeURIComponent(u.username))} DB_PASS=${q(decodeURIComponent(u.password))} DB_NAME=${q(db)} DB_TLS=${tls ? 1 : 0}`);
 ')"
 

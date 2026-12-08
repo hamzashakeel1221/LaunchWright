@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanDatabaseUrl, tidbServerlessUrl, withPoolParams } from "@/lib/db-url";
+import { cleanDatabaseUrl, isTidbHost, tidbServerlessUrl, withPoolParams } from "@/lib/db-url";
 
 describe("cleanDatabaseUrl", () => {
   it("strips pasted quotes and a DATABASE_URL= prefix", () => {
@@ -48,5 +48,18 @@ describe("tidbServerlessUrl", () => {
     expect(tidbServerlessUrl("mysql://u:p@x.tidbcloud.com:4000/webdoorstep")).toBe(
       "mysql://u:p@x.tidbcloud.com/webdoorstep",
     );
+  });
+});
+
+describe("isTidbHost", () => {
+  it("matches tidbcloud.com and its subdomains only", () => {
+    expect(isTidbHost("gateway01.us-east-1.prod.aws.tidbcloud.com")).toBe(true);
+    expect(isTidbHost("tidbcloud.com")).toBe(true);
+    expect(isTidbHost("eviltidbcloud.com")).toBe(false);
+    expect(isTidbHost("tidbcloud.com.evil.net")).toBe(false);
+  });
+
+  it("does not use the serverless driver for look-alike hosts", () => {
+    expect(tidbServerlessUrl("mysql://u:p@eviltidbcloud.com/app")).toBeNull();
   });
 });

@@ -48,8 +48,14 @@ export function tidbServerlessUrl(value: string): string | null {
   } catch {
     return null;
   }
-  if (!url.hostname.endsWith("tidbcloud.com")) return null;
+  if (!isTidbHost(url.hostname)) return null;
   let dbName = decodeURIComponent(url.pathname.replace(/^\//, ""));
   if (!dbName || SYSTEM_DATABASES.has(dbName.toLowerCase())) dbName = "test";
   return `mysql://${url.username}:${url.password}@${url.hostname}/${encodeURIComponent(dbName)}`;
+}
+
+/** True only for tidbcloud.com itself or its subdomains (not e.g. "eviltidbcloud.com"). */
+export function isTidbHost(hostname: string): boolean {
+  const h = hostname.toLowerCase();
+  return h === "tidbcloud.com" || h.endsWith(".tidbcloud.com");
 }
