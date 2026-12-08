@@ -29,7 +29,7 @@ export default function ContactPage() {
       label: "Email",
       value: site.email,
       icon: <Mail />,
-      color: "bg-coal",
+      color: "bg-sky-600",
     },
   ];
   return (
@@ -44,7 +44,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Let&apos;s get your business <span className="serif-accent text-signal">online.</span>
+            Let&apos;s get your business <span className="serif-accent">online</span>
           </>
         }
         lead="Tell us about your business and we'll send you a free quote, usually within 24 hours."
@@ -68,7 +68,7 @@ export default function ContactPage() {
                   {i.icon}
                 </span>
                 <span className="min-w-0">
-                  <span className="block mono text-[0.7rem] tracking-[0.14em] text-graphite uppercase">{i.label}</span>
+                  <span className="block text-xs font-medium text-graphite">{i.label}</span>
                   <span className="block font-semibold break-all text-coal">{i.value}</span>
                 </span>
               </a>

@@ -32,7 +32,7 @@ export default async function ReviewsPage() {
         eyebrow="Reviews"
         title={
           <>
-            What our clients <span className="serif-accent text-signal">say.</span>
+            What our clients <span className="serif-accent">say</span>
           </>
         }
         lead="Every review on this page was written by a real visitor and checked before it was published."
@@ -62,14 +62,14 @@ export default async function ReviewsPage() {
               ))}
             </div>
           ) : (
-            <div className="border-y border-coal py-14 text-center text-graphite">
+            <div className="panel p-10 text-center text-graphite">
               We&apos;re a new studio, so there are no reviews yet. If we&apos;ve built a website for you, we&apos;d
               love to hear how it went below.
             </div>
           )}
         </div>
       </section>
-      <section id="write" className="scroll-mt-24 border-t border-coal bg-paper-2/60 py-20 md:py-28">
+      <section id="write" className="scroll-mt-24 border-t border-rule bg-paper-2 py-20 md:py-28">
         <div className="wrap grid gap-10 md:grid-cols-[.8fr_1.2fr]">
           <div>
             <span className="eyebrow">Leave a review</span>

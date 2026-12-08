@@ -28,7 +28,7 @@ export default async function ProjectsPage() {
         eyebrow="Our work"
         title={
           <>
-            Websites we&apos;ve <span className="serif-accent text-signal">designed &amp; built.</span>
+            Websites we&apos;ve <span className="serif-accent">designed &amp; built</span>
           </>
         }
         lead={
@@ -47,14 +47,12 @@ export default async function ProjectsPage() {
             <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((p, i) => (
                 <Reveal key={p.slug} delay={(i % 3) * 80}>
-                  <ProjectCard p={p} index={i} />
+                  <ProjectCard p={p} />
                 </Reveal>
               ))}
             </div>
           ) : (
-            <div className="border-y border-coal py-14 text-center text-graphite">
-              New projects are being added. Check back soon.
-            </div>
+            <div className="panel p-10 text-center text-graphite">New projects are being added. Check back soon.</div>
           )}
         </div>
       </section>
