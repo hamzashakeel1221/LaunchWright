@@ -5,15 +5,16 @@ import { buildCsp, createNonce } from "@/lib/csp";
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // The admin area needs a valid session (the login page itself excepted).
-  if ((pathname === "/admin" || pathname.startsWith("/admin/")) && pathname !== "/admin/login") {
-    const session = await verifySessionToken(req.cookies.get(SESSION_COOKIE)?.value);
-    if (!session) {
-      const url = req.nextUrl.clone();
-      url.pathname = "/admin/login";
-      url.search = "";
-      return NextResponse.redirect(url);
-    }
+  // The admin area needs a valid session (the login page itself excepted). The token is checked
+  // first, on every request, so no part of the URL decides whether the check runs; public
+  // visitors have no session cookie, so for them this returns at once.
+  const session = await verifySessionToken(req.cookies.get(SESSION_COOKIE)?.value);
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+  if (!session && isAdmin && pathname !== "/admin/login") {
+    const url = req.nextUrl.clone();
+    url.pathname = "/admin/login";
+    url.search = "";
+    return NextResponse.redirect(url);
   }
 
   // Every page gets its own nonce. Next.js reads it from the request's CSP header while
