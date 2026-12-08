@@ -33,19 +33,19 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
     "@fontsource/sora": "^5.3.0",
-    "@opennextjs/cloudflare": "^1.20.18",
+    "@opennextjs/cloudflare": "^1.20.20",
     "@prisma/client": "^6.17.0",
     "@sentry/nextjs": "^11.24.0",
     "@tidbcloud/prisma-adapter": "^6.17.0",
     "@tidbcloud/serverless": "^0.3.0",
     "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.1",
-    "jose": "^6.2.18",
+    "jose": "^6.3.0",
     "next": "15.5.29",
     "pino": "^10.4.0",
     "prisma": "^6.17.0",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "server-only": "^0.0.1",
     "zod": "^4.6.7"
   },
@@ -68,7 +68,7 @@
     "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2",
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.171.0"
   },
   "overrides": {
     "postcss": "^8.5.34",
