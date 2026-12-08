@@ -14,7 +14,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self' https://cloudflareinsights.com${isDev ? " ws:" : ""}`,
+  `connect-src 'self' https://cloudflareinsights.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io${isDev ? " ws:" : ""}`,
   "media-src 'self'",
   "worker-src 'self' blob:",
   "object-src 'none'",
@@ -69,15 +69,14 @@ const nextConfig: NextConfig = {
 };
 
 // Sentry wraps the build: it uploads source maps (only when SENTRY_AUTH_TOKEN is set) so stack
-// traces show the original TypeScript, and serves /monitoring so browser error reports reach
-// Sentry through this site (no extra CSP entry, not blocked by ad blockers).
+// traces show the original TypeScript. Browser error reports go straight to Sentry's ingest
+// servers, which the CSP connect-src allows.
 export default withSentryConfig(nextConfig, {
   org: process.env.SENTRY_ORG,
   project: process.env.SENTRY_PROJECT,
   authToken: process.env.SENTRY_AUTH_TOKEN,
   silent: !process.env.CI,
   widenClientFileUpload: true,
-  tunnelRoute: "/monitoring",
   sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN },
   telemetry: false,
 });
