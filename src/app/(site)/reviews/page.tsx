@@ -16,20 +16,38 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function ReviewsPage() {
-  const [reviews, stats] = await Promise.all([safe(getApprovedReviews(), []), safe(getReviewStats(), { count: 0, average: 0 })]);
+  const [reviews, stats] = await Promise.all([
+    safe(getApprovedReviews(), []),
+    safe(getReviewStats(), { count: 0, average: 0 }),
+  ]);
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Reviews", path: "/reviews" }])} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Reviews", path: "/reviews" },
+        ])}
+      />
       <PageHero
         eyebrow="Reviews"
-        title={<>What our clients <span className="serif-accent text-signal">say.</span></>}
+        title={
+          <>
+            What our clients <span className="serif-accent text-signal">say.</span>
+          </>
+        }
         lead="Every review on this page was written by a real visitor and checked before it was published."
-        crumbs={[{ name: "Home", href: "/" }, { name: "Reviews", href: "/reviews" }]}
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Reviews", href: "/reviews" },
+        ]}
       >
         {stats.count > 0 && (
           <p className="animate-rise mt-8 flex flex-wrap items-center gap-3 text-graphite [animation-delay:240ms]">
             <Stars rating={Math.round(stats.average)} className="h-5 w-5" />
-            <span><strong className="text-coal">{stats.average.toFixed(1)}</strong> out of 5 from {stats.count} review{stats.count === 1 ? "" : "s"}</span>
+            <span>
+              <strong className="text-coal">{stats.average.toFixed(1)}</strong> out of 5 from {stats.count} review
+              {stats.count === 1 ? "" : "s"}
+            </span>
           </p>
         )}
       </PageHero>
@@ -37,10 +55,17 @@ export default async function ReviewsPage() {
         <div className="wrap">
           {reviews.length > 0 ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {reviews.map((r, i) => <Reveal key={r.id} delay={(i % 3) * 80}><ReviewCard r={r} /></Reveal>)}
+              {reviews.map((r, i) => (
+                <Reveal key={r.id} delay={(i % 3) * 80}>
+                  <ReviewCard r={r} />
+                </Reveal>
+              ))}
             </div>
           ) : (
-            <div className="border-y border-coal py-14 text-center text-graphite">We&apos;re a new studio, so there are no reviews yet. If we&apos;ve built a website for you, we&apos;d love to hear how it went below.</div>
+            <div className="border-y border-coal py-14 text-center text-graphite">
+              We&apos;re a new studio, so there are no reviews yet. If we&apos;ve built a website for you, we&apos;d
+              love to hear how it went below.
+            </div>
           )}
         </div>
       </section>
@@ -49,7 +74,9 @@ export default async function ReviewsPage() {
           <div>
             <span className="eyebrow">Leave a review</span>
             <h2 className="display-md">Worked with us? Tell us how it went.</h2>
-            <p className="mt-4 text-graphite">Your review will appear on this page after we check it. We never edit what you write.</p>
+            <p className="mt-4 text-graphite">
+              Your review will appear on this page after we check it. We never edit what you write.
+            </p>
           </div>
           <ReviewForm />
         </div>

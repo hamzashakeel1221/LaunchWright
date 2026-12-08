@@ -17,12 +17,20 @@ function isCacheablePath(pathname) {
 // Page loads and Next.js client-side navigations ask for different formats of the same URL.
 function variantOf(request) {
   const h = request.headers;
-  return [h.get("rsc") ? "rsc" : "html", h.get("next-router-prefetch") || "", h.get("next-router-segment-prefetch") || "", h.get("next-router-state-tree") || ""].join("|");
+  return [
+    h.get("rsc") ? "rsc" : "html",
+    h.get("next-router-prefetch") || "",
+    h.get("next-router-segment-prefetch") || "",
+    h.get("next-router-state-tree") || "",
+  ].join("|");
 }
 
 async function digest(text) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+  return [...new Uint8Array(buf)]
+    .slice(0, 12)
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
 }
 
 // Each deploy has its own chunk files and form action ids, so cached pages must never cross deploys.
@@ -30,7 +38,9 @@ async function cacheKey(request, env) {
   const version = env?.CF_VERSION_METADATA?.id || "dev";
   const url = new URL(request.url);
   const path = url.pathname.length > 1 ? url.pathname.replace(/\/$/, "") : url.pathname;
-  return new Request(`${url.origin}/__edge-cache${path}?v=${await digest(variantOf(request))}&d=${version}`, { method: "GET" });
+  return new Request(`${url.origin}/__edge-cache${path}?v=${await digest(variantOf(request))}&d=${version}`, {
+    method: "GET",
+  });
 }
 
 function storable(response) {
@@ -54,7 +64,12 @@ export function withEdgeCache(inner, getCache = () => globalThis.caches?.default
     async fetch(request, env, ctx) {
       const cache = getCache();
       const url = new URL(request.url);
-      if (!cache || request.method !== "GET" || !isCacheablePath(url.pathname) || request.headers.has("authorization")) {
+      if (
+        !cache ||
+        request.method !== "GET" ||
+        !isCacheablePath(url.pathname) ||
+        request.headers.has("authorization")
+      ) {
         return inner.fetch(request, env, ctx);
       }
       const key = await cacheKey(request, env);

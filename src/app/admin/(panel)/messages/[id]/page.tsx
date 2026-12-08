@@ -19,10 +19,18 @@ export default async function MessagePage({ params }: { params: Promise<{ id: st
     `Hi ${firstName},\n\nThanks for getting in touch with ${site.name}.\n\n\n\nBest regards,\n${site.name}\n${site.phoneDisplay}\n\n---\nYour message:\n${m.message}`,
   )}`;
   const waDigits = m.phone?.replace(/[^\d]/g, "") ?? "";
-  const waHref = waDigits.length >= 8 ? `https://wa.me/${waDigits}?text=${encodeURIComponent(`Hi ${firstName}, this is ${site.name}. Thanks for your message about your website.`)}` : null;
+  const waHref =
+    waDigits.length >= 8
+      ? `https://wa.me/${waDigits}?text=${encodeURIComponent(`Hi ${firstName}, this is ${site.name}. Thanks for your message about your website.`)}`
+      : null;
 
   const row = (label: string, value: React.ReactNode) =>
-    value ? (<div className="grid grid-cols-[110px_1fr] gap-3 py-2"><dt className="text-sm text-muted">{label}</dt><dd className="min-w-0 font-medium break-words">{value}</dd></div>) : null;
+    value ? (
+      <div className="grid grid-cols-[110px_1fr] gap-3 py-2">
+        <dt className="text-sm text-muted">{label}</dt>
+        <dd className="min-w-0 font-medium break-words">{value}</dd>
+      </div>
+    ) : null;
 
   const statusBtn = (status: string, label: string, cls = "btn-outline") => (
     <form action={setMessageStatus}>
@@ -34,16 +42,32 @@ export default async function MessagePage({ params }: { params: Promise<{ id: st
 
   return (
     <div className="max-w-3xl space-y-6">
-      <Link href="/admin/messages" className="text-sm text-muted hover:text-ink">← Messages</Link>
+      <Link href="/admin/messages" className="text-sm text-muted hover:text-ink">
+        ← Messages
+      </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl">{m.name}</h1>
-        <span className="text-sm text-muted">{m.createdAt.toLocaleString("en-GB", { dateStyle: "full", timeStyle: "short" })}</span>
+        <span className="text-sm text-muted">
+          {m.createdAt.toLocaleString("en-GB", { dateStyle: "full", timeStyle: "short" })}
+        </span>
       </div>
 
       <div className="card p-5">
         <dl className="divide-y divide-line">
-          {row("Email", <a href={`mailto:${m.email}`} className="text-flame-dark hover:underline">{m.email}</a>)}
-          {row("Phone", m.phone && <a href={`tel:${m.phone}`} className="text-flame-dark hover:underline">{m.phone}</a>)}
+          {row(
+            "Email",
+            <a href={`mailto:${m.email}`} className="text-flame-dark hover:underline">
+              {m.email}
+            </a>,
+          )}
+          {row(
+            "Phone",
+            m.phone && (
+              <a href={`tel:${m.phone}`} className="text-flame-dark hover:underline">
+                {m.phone}
+              </a>
+            ),
+          )}
           {row("Business", m.businessName)}
           {row("Country", m.country)}
           {row("Needs", m.service)}
@@ -53,29 +77,56 @@ export default async function MessagePage({ params }: { params: Promise<{ id: st
         <p className="rounded-xl bg-cream p-4 whitespace-pre-line">{m.message}</p>
       </div>
 
-      <div className="card space-y-4 p-5">
+      <div className="space-y-4 card p-5">
         <h2 className="text-lg">Reply</h2>
         <div className="flex flex-wrap gap-2">
-          <a href={emailHref} className="btn-dark !py-2.5 text-sm"><Mail className="h-4 w-4" /> Reply by email</a>
-          {waHref && <a href={waHref} target="_blank" rel="noopener" className="btn !py-2.5 text-sm bg-[#25D366] text-white"><WhatsApp className="h-4 w-4" /> Reply on WhatsApp</a>}
-          {m.phone && <a href={`tel:${m.phone}`} className="btn-outline !py-2.5 text-sm"><Phone className="h-4 w-4" /> Call</a>}
+          <a href={emailHref} className="btn-dark !py-2.5 text-sm">
+            <Mail className="h-4 w-4" /> Reply by email
+          </a>
+          {waHref && (
+            <a href={waHref} target="_blank" rel="noopener" className="btn bg-[#25D366] !py-2.5 text-sm text-white">
+              <WhatsApp className="h-4 w-4" /> Reply on WhatsApp
+            </a>
+          )}
+          {m.phone && (
+            <a href={`tel:${m.phone}`} className="btn-outline !py-2.5 text-sm">
+              <Phone className="h-4 w-4" /> Call
+            </a>
+          )}
         </div>
-        <p className="text-sm text-muted">These open your email app or WhatsApp with the reply started for you. Mark the message as replied when you&apos;re done.</p>
+        <p className="text-sm text-muted">
+          These open your email app or WhatsApp with the reply started for you. Mark the message as replied when
+          you&apos;re done.
+        </p>
         <div className="flex flex-wrap gap-2 border-t border-line pt-4">
           {m.status !== "REPLIED" && statusBtn("REPLIED", "Mark as replied", "btn bg-teal text-white")}
           {m.status !== "ARCHIVED" ? statusBtn("ARCHIVED", "Archive") : statusBtn("READ", "Move to inbox")}
           {m.status !== "NEW" && statusBtn("NEW", "Mark as unread")}
           <form action={deleteMessage}>
             <input type="hidden" name="id" value={m.id} />
-            <ConfirmButton message="Delete this message permanently?" className="btn !px-4 !py-2 text-sm bg-red-50 text-red-700 hover:bg-red-100">Delete</ConfirmButton>
+            <ConfirmButton
+              message="Delete this message permanently?"
+              className="btn bg-red-50 !px-4 !py-2 text-sm text-red-700 hover:bg-red-100"
+            >
+              Delete
+            </ConfirmButton>
           </form>
         </div>
       </div>
 
-      <form action={saveMessageNotes} className="card space-y-3 p-5">
+      <form action={saveMessageNotes} className="space-y-3 card p-5">
         <input type="hidden" name="id" value={m.id} />
-        <label htmlFor="notes" className="text-lg font-display font-semibold text-ink">Private notes</label>
-        <textarea id="notes" name="adminNotes" rows={4} defaultValue={m.adminNotes ?? ""} className="input" placeholder="Only you can see these. E.g. quoted amount, follow-up date…" />
+        <label htmlFor="notes" className="font-display text-lg font-semibold text-ink">
+          Private notes
+        </label>
+        <textarea
+          id="notes"
+          name="adminNotes"
+          rows={4}
+          defaultValue={m.adminNotes ?? ""}
+          className="input"
+          placeholder="Only you can see these. E.g. quoted amount, follow-up date…"
+        />
         <SubmitButton className="btn-outline !px-4 !py-2 text-sm">Save notes</SubmitButton>
       </form>
     </div>

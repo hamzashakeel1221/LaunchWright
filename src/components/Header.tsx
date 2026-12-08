@@ -31,7 +31,9 @@ export function Header() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
   useEffect(() => setOpen(false), [pathname]);
@@ -61,7 +63,9 @@ export function Header() {
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${scrolled || open ? "border-b border-rule bg-paper/90 backdrop-blur-md" : "border-b border-transparent"}`}>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${scrolled || open ? "border-b border-rule bg-paper/90 backdrop-blur-md" : "border-b border-transparent"}`}
+      >
         <nav aria-label="Main" className="wrap flex h-[4.25rem] items-center justify-between gap-6">
           <Link href="/" aria-label={`${site.name} home`} onClick={() => setOpen(false)} className="rounded-lg">
             <Logo />
@@ -89,8 +93,16 @@ export function Header() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <a href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener" className="mono hidden items-center gap-2 px-2 text-[0.8rem] text-graphite transition hover:text-coal xl:flex">
-              <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1f9e57] opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#1f9e57]" /></span>
+            <a
+              href={whatsappLink(whatsappMessage)}
+              target="_blank"
+              rel="noopener"
+              className="hidden items-center gap-2 px-2 mono text-[0.8rem] text-graphite transition hover:text-coal xl:flex"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1f9e57] opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#1f9e57]" />
+              </span>
               Replies within 24h
             </a>
             <Link href="/contact" className="btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex">
@@ -104,15 +116,22 @@ export function Header() {
               aria-controls="mobile-menu"
               onClick={() => setOpen((o) => !o)}
             >
-              <span className={`absolute h-[2px] w-[1.1rem] rounded bg-current transition duration-300 ${open ? "rotate-45" : "-translate-y-[4px]"}`} />
-              <span className={`absolute h-[2px] w-[1.1rem] rounded bg-current transition duration-300 ${open ? "-rotate-45" : "translate-y-[4px]"}`} />
+              <span
+                className={`absolute h-[2px] w-[1.1rem] rounded bg-current transition duration-300 ${open ? "rotate-45" : "-translate-y-[4px]"}`}
+              />
+              <span
+                className={`absolute h-[2px] w-[1.1rem] rounded bg-current transition duration-300 ${open ? "-rotate-45" : "translate-y-[4px]"}`}
+              />
             </button>
           </div>
         </nav>
       </header>
 
       {open && (
-        <div id="mobile-menu" className="animate-slide-down fixed inset-0 z-40 flex flex-col overflow-y-auto bg-paper px-5 pt-24 pb-10 lg:hidden">
+        <div
+          id="mobile-menu"
+          className="animate-slide-down fixed inset-0 z-40 flex flex-col overflow-y-auto bg-paper px-5 pt-24 pb-10 lg:hidden"
+        >
           <p className="eyebrow">Menu</p>
           <ul className="flex flex-col border-t border-rule">
             {links.map((l, i) => (
@@ -130,8 +149,15 @@ export function Header() {
             ))}
           </ul>
           <div className="mt-auto grid gap-3 pt-10">
-            <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary h-14 w-full text-base">Get a free quote <ArrowRight /></Link>
-            <a href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener" className="btn-wa h-14 w-full text-base">
+            <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary h-14 w-full text-base">
+              Get a free quote <ArrowRight />
+            </Link>
+            <a
+              href={whatsappLink(whatsappMessage)}
+              target="_blank"
+              rel="noopener"
+              className="btn-wa h-14 w-full text-base"
+            >
               <WhatsApp className="h-5 w-5" /> {site.phoneDisplay}
             </a>
           </div>

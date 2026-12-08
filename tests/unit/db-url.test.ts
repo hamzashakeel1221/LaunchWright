@@ -16,7 +16,9 @@ describe("withPoolParams", () => {
   });
 
   it("defaults to 5 connections", () => {
-    expect(new URL(withPoolParams("mysql://u:p@localhost/app", undefined)).searchParams.get("connection_limit")).toBe("5");
+    expect(new URL(withPoolParams("mysql://u:p@localhost/app", undefined)).searchParams.get("connection_limit")).toBe(
+      "5",
+    );
   });
 
   it("keeps values already in the URL", () => {
@@ -43,6 +45,8 @@ describe("tidbServerlessUrl", () => {
   });
 
   it("keeps a real database name", () => {
-    expect(tidbServerlessUrl("mysql://u:p@x.tidbcloud.com:4000/webdoorstep")).toBe("mysql://u:p@x.tidbcloud.com/webdoorstep");
+    expect(tidbServerlessUrl("mysql://u:p@x.tidbcloud.com:4000/webdoorstep")).toBe(
+      "mysql://u:p@x.tidbcloud.com/webdoorstep",
+    );
   });
 });

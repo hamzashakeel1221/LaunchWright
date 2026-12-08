@@ -17,8 +17,10 @@ async function tooMany(kind: "contact" | "review") {
 export async function submitReview(_prev: FormState, formData: FormData): Promise<FormState> {
   if (formData.get("website")) return { ok: true, message: "Thank you! Your review will appear once it's approved." }; // honeypot
   const parsed = reviewSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return { ok: false, message: "Please fix the highlighted fields.", errors: fieldErrors(parsed.error) };
-  if (await tooMany("review")) return { ok: false, message: "Too many reviews from your connection. Please try again later." };
+  if (!parsed.success)
+    return { ok: false, message: "Please fix the highlighted fields.", errors: fieldErrors(parsed.error) };
+  if (await tooMany("review"))
+    return { ok: false, message: "Too many reviews from your connection. Please try again later." };
 
   try {
     const review = await prisma.review.create({ data: parsed.data });
@@ -33,7 +35,8 @@ export async function submitReview(_prev: FormState, formData: FormData): Promis
 export async function submitContact(_prev: FormState, formData: FormData): Promise<FormState> {
   if (formData.get("website")) return { ok: true, message: "Thanks! We'll get back to you soon." }; // honeypot
   const parsed = contactSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return { ok: false, message: "Please fix the highlighted fields.", errors: fieldErrors(parsed.error) };
+  if (!parsed.success)
+    return { ok: false, message: "Please fix the highlighted fields.", errors: fieldErrors(parsed.error) };
   if (looksLikePitch(`${parsed.data.message} ${parsed.data.businessName ?? ""}`)) {
     logger.info("contact form sales pitch dropped");
     return { ok: true, message: "Thanks! Your message has been sent. We'll get back to you within 24 hours." }; // dropped silently

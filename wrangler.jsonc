@@ -6,13 +6,13 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
   },
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "cometfront"
-    }
+      "service": "cometfront",
+    },
   ],
   // Lets the edge cache keep pages from different deploys apart.
   "version_metadata": { "binding": "CF_VERSION_METADATA" },
@@ -22,5 +22,5 @@
   // Not secret: the admin login email. Passwords and the database URL are secrets set in the dashboard.
   "vars": { "ADMIN_EMAIL": "hamzashakeel16829@gmail.com" },
   // Keep variables and secrets set in the Cloudflare dashboard on every deploy.
-  "keep_vars": true
+  "keep_vars": true,
 }

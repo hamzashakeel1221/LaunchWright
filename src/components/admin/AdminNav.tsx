@@ -19,7 +19,9 @@ export function AdminNav({ items }: { items: Item[] }) {
             }`}
           >
             {i.label}
-            {!!i.badge && <span className="rounded-full bg-flame px-2 py-0.5 text-xs font-semibold text-white">{i.badge}</span>}
+            {!!i.badge && (
+              <span className="rounded-full bg-flame px-2 py-0.5 text-xs font-semibold text-white">{i.badge}</span>
+            )}
           </Link>
         );
       })}

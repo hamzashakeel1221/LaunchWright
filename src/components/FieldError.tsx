@@ -4,7 +4,10 @@ export function FieldError({ msg }: { msg?: string }) {
 
 export function FormNotice({ ok, message }: { ok: boolean; message: string }) {
   return (
-    <div role="status" className={`rounded-xl px-4 py-3 text-sm font-medium ${ok ? "bg-teal/10 text-[#0e7a70]" : "bg-red-50 text-red-700"}`}>
+    <div
+      role="status"
+      className={`rounded-xl px-4 py-3 text-sm font-medium ${ok ? "bg-teal/10 text-[#0e7a70]" : "bg-red-50 text-red-700"}`}
+    >
       {message}
     </div>
   );

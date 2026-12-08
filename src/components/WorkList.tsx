@@ -20,14 +20,21 @@ export function WorkList({ projects }: { projects: ProjectCardData[] }) {
   return (
     <>
       {/* Phones and tablets */}
-      <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-2 lg:hidden">
+      <div className="-mx-5 no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-2 lg:hidden">
         {projects.map((p, i) => (
-          <div key={p.slug} className="w-[84%] flex-none snap-start sm:w-[46%]"><ProjectCard p={p} index={i} /></div>
+          <div key={p.slug} className="w-[84%] flex-none snap-start sm:w-[46%]">
+            <ProjectCard p={p} index={i} />
+          </div>
         ))}
       </div>
 
       {/* Desktop: hover-preview index */}
-      <div ref={wrapRef} onPointerMove={onMove} onPointerLeave={() => setActive(null)} className="relative hidden border-t border-coal lg:block">
+      <div
+        ref={wrapRef}
+        onPointerMove={onMove}
+        onPointerLeave={() => setActive(null)}
+        className="relative hidden border-t border-coal lg:block"
+      >
         {projects.map((p, i) => (
           <Link
             key={p.slug}
@@ -43,7 +50,9 @@ export function WorkList({ projects }: { projects: ProjectCardData[] }) {
             </span>
             <span className="mono text-[0.78rem] tracking-[0.08em] text-graphite uppercase">{p.category}</span>
             <span>{p.isSample && <SampleTag />}</span>
-            <span className="grid h-11 w-11 place-items-center rounded-full border-[1.5px] border-coal text-coal transition duration-300 group-hover:rotate-45 group-hover:border-signal group-hover:bg-signal group-hover:text-white">↗</span>
+            <span className="grid h-11 w-11 place-items-center rounded-full border-[1.5px] border-coal text-coal transition duration-300 group-hover:rotate-45 group-hover:border-signal group-hover:bg-signal group-hover:text-white">
+              ↗
+            </span>
           </Link>
         ))}
 
@@ -58,7 +67,11 @@ export function WorkList({ projects }: { projects: ProjectCardData[] }) {
         >
           <div className="relative aspect-[16/11] overflow-hidden rounded-xl border-[6px] border-coal bg-paper-2 shadow-[0_30px_60px_-25px_rgba(20,19,18,.55)]">
             {projects.map((p, i) => (
-              <div key={p.slug} className="absolute inset-0 transition-opacity duration-300" style={{ opacity: active === i ? 1 : 0 }}>
+              <div
+                key={p.slug}
+                className="absolute inset-0 transition-opacity duration-300"
+                style={{ opacity: active === i ? 1 : 0 }}
+              >
                 <ProjectCover imageId={p.imageId} title={p.title} sizes="384px" />
               </div>
             ))}

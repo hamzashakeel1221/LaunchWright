@@ -3,7 +3,12 @@ import { prisma } from "./db";
 import { logger } from "./logger";
 
 const projectCardSelect = {
-  slug: true, title: true, category: true, description: true, isSample: true, imageId: true,
+  slug: true,
+  title: true,
+  category: true,
+  description: true,
+  isSample: true,
+  imageId: true,
 } as const;
 
 export function getPublishedProjects(take?: number) {

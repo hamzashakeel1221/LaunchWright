@@ -24,6 +24,11 @@ export async function GET(req: Request) {
     db = "down";
     logger.error({ err }, "health check: database unreachable");
   }
-  const body = { status: db === "ok" ? "ok" : "degraded", db, latencyMs: Date.now() - started, time: new Date().toISOString() };
+  const body = {
+    status: db === "ok" ? "ok" : "degraded",
+    db,
+    latencyMs: Date.now() - started,
+    time: new Date().toISOString(),
+  };
   return Response.json(body, { status: db === "ok" ? 200 : 503, headers: { "Cache-Control": "no-store" } });
 }

@@ -10,9 +10,27 @@ export type ProjectCardData = {
   imageId: number | null;
 };
 
-export function ProjectCover({ imageId, title, priority = false, sizes = "(max-width: 768px) 100vw, 50vw" }: { imageId: number | null; title: string; priority?: boolean; sizes?: string }) {
+export function ProjectCover({
+  imageId,
+  title,
+  priority = false,
+  sizes = "(max-width: 768px) 100vw, 50vw",
+}: {
+  imageId: number | null;
+  title: string;
+  priority?: boolean;
+  sizes?: string;
+}) {
   return imageId ? (
-    <Image src={`/api/images/${imageId}`} alt={`${title} website preview`} fill sizes={sizes} className="object-cover object-top" priority={priority} unoptimized />
+    <Image
+      src={`/api/images/${imageId}`}
+      alt={`${title} website preview`}
+      fill
+      sizes={sizes}
+      className="object-cover object-top"
+      priority={priority}
+      unoptimized
+    />
   ) : (
     <div className="grid h-full w-full place-items-center bg-paper-2">
       <span className="font-grotesk text-2xl font-bold tracking-tight text-coal/80">{title}</span>
@@ -22,7 +40,9 @@ export function ProjectCover({ imageId, title, priority = false, sizes = "(max-w
 
 export function SampleTag({ className = "" }: { className?: string }) {
   return (
-    <span className={`mono inline-flex items-center gap-1.5 rounded-full bg-coal px-2.5 py-1 text-[0.66rem] font-medium tracking-[0.12em] text-paper uppercase ${className}`}>
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full bg-coal px-2.5 py-1 mono text-[0.66rem] font-medium tracking-[0.12em] text-paper uppercase ${className}`}
+    >
       <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Sample
     </span>
   );
@@ -44,7 +64,9 @@ export function ProjectCard({ p, index }: { p: ProjectCardData; index?: number }
           <h3 className="mt-1.5 text-[1.45rem] leading-tight">{p.title}</h3>
           <p className="mt-1.5 line-clamp-2 text-[0.95rem] text-graphite">{p.description}</p>
         </div>
-        <span className="mt-1 grid h-10 w-10 flex-none place-items-center rounded-full border-[1.5px] border-coal text-coal transition duration-300 group-hover:rotate-45 group-hover:bg-signal group-hover:border-signal group-hover:text-white">↗</span>
+        <span className="mt-1 grid h-10 w-10 flex-none place-items-center rounded-full border-[1.5px] border-coal text-coal transition duration-300 group-hover:rotate-45 group-hover:border-signal group-hover:bg-signal group-hover:text-white">
+          ↗
+        </span>
       </div>
     </Link>
   );

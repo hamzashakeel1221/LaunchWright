@@ -108,5 +108,7 @@ export async function resetRateLimit(name: RuleName, key: string) {
 
 /** The visitor's IP. Cloudflare sets cf-connecting-ip itself, so it cannot be faked like x-forwarded-for. */
 export function clientIp(h: Headers): string {
-  return (h.get("cf-connecting-ip") ?? h.get("x-real-ip") ?? h.get("x-forwarded-for") ?? "unknown").split(",")[0]!.trim();
+  return (h.get("cf-connecting-ip") ?? h.get("x-real-ip") ?? h.get("x-forwarded-for") ?? "unknown")
+    .split(",")[0]!
+    .trim();
 }

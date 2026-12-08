@@ -12,10 +12,9 @@ let cachedKey: Promise<Uint8Array> | null = null;
 function secretKey() {
   if (!cachedKey) {
     const material = `${process.env.SESSION_SECRET ?? ""}|${process.env.DATABASE_URL ?? ""}`;
-    if (material.length < 33) throw new Error("Set SESSION_SECRET (and DATABASE_URL) in the host's environment settings");
-    cachedKey = crypto.subtle
-      .digest("SHA-256", new TextEncoder().encode(material))
-      .then((buf) => new Uint8Array(buf));
+    if (material.length < 33)
+      throw new Error("Set SESSION_SECRET (and DATABASE_URL) in the host's environment settings");
+    cachedKey = crypto.subtle.digest("SHA-256", new TextEncoder().encode(material)).then((buf) => new Uint8Array(buf));
   }
   return cachedKey;
 }

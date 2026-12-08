@@ -19,7 +19,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="min-h-screen bg-mist md:grid md:grid-cols-[240px_1fr]">
       <aside className="bg-ink p-4 md:sticky md:top-0 md:h-screen md:p-5">
         <div className="mb-4 flex items-center justify-between md:mb-8">
-          <Link href="/admin"><Logo light /></Link>
+          <Link href="/admin">
+            <Logo light />
+          </Link>
         </div>
         <AdminNav
           items={[
@@ -30,7 +32,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           ]}
         />
         <div className="mt-4 flex gap-2 border-t border-white/10 pt-4 md:absolute md:right-5 md:bottom-5 md:left-5 md:flex-col">
-          <Link href="/" target="_blank" className="rounded-lg px-3 py-2 text-sm text-[#C9D3E3] hover:text-white">View website ↗</Link>
+          <Link href="/" target="_blank" className="rounded-lg px-3 py-2 text-sm text-[#C9D3E3] hover:text-white">
+            View website ↗
+          </Link>
           <form action={logout}>
             <button className="rounded-lg px-3 py-2 text-sm text-[#C9D3E3] hover:text-white">Log out</button>
           </form>

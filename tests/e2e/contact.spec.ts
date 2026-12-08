@@ -22,7 +22,9 @@ test.describe("contact form", () => {
   test("sends a valid message", async ({ page }, testInfo) => {
     await page.locator('[name="name"]').fill(`E2E Visitor ${testInfo.project.name}`);
     await page.locator('[name="email"]').fill("visitor@example.com");
-    await page.locator('[name="message"]').fill(`E2E test message from ${testInfo.project.name}. Need a 5 page website.`);
+    await page
+      .locator('[name="message"]')
+      .fill(`E2E test message from ${testInfo.project.name}. Need a 5 page website.`);
     await page.getByRole("button", { name: /send message/i }).click();
     await expect(page.getByText(/message has been sent/i)).toBeVisible();
   });
