@@ -28,7 +28,7 @@ export default function ServicesPage() {
         eyebrow="Services"
         title={
           <>
-            Website services that <span className="serif-accent text-signal">grow your business.</span>
+            Website services that <span className="serif-accent">grow your business</span>
           </>
         }
         lead="From your first website to an online store, a redesign or ongoing care: one team handles design, development, SEO and launch, for businesses anywhere in the world."
@@ -43,8 +43,8 @@ export default function ServicesPage() {
             <Reveal key={s.slug} delay={(i % 3) * 90}>
               <Link href={`/services/${s.slug}`} className="group panel flex h-full lift flex-col p-7 sm:p-8">
                 <span className="flex items-center justify-between">
-                  <span className="mono text-xs text-graphite">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-coal text-paper transition group-hover:bg-signal group-hover:text-white">
+                  <span className="text-sm font-semibold text-graphite">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-signal/10 text-signal-ink transition group-hover:bg-signal group-hover:text-white">
                     <ServiceIcon icon={s.icon} className="h-6 w-6" />
                   </span>
                 </span>
@@ -53,7 +53,7 @@ export default function ServicesPage() {
                 <ul className="mt-6 border-t border-rule text-sm">
                   {s.included.slice(0, 4).map((x) => (
                     <li key={x} className="flex items-center gap-2.5 border-b border-rule py-2.5">
-                      <span className="h-1.5 w-1.5 rounded-[1px] bg-signal" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-signal" />
                       {x}
                     </li>
                   ))}

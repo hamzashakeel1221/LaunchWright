@@ -69,7 +69,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${scrolled || open ? "border-b border-rule bg-paper/90 backdrop-blur-md" : "border-b border-transparent"}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${scrolled || open ? "border-b border-rule bg-white/85 shadow-[0_1px_12px_rgba(11,19,36,.05)] backdrop-blur-md" : "border-b border-transparent"}`}
       >
         <nav aria-label="Main" className="wrap flex h-[4.25rem] items-center justify-between gap-6">
           <Link href="/" aria-label={`${site.name} home`} onClick={() => setOpen(false)} className="rounded-lg">
@@ -102,7 +102,7 @@ export function Header() {
               href={whatsappLink(whatsappMessage)}
               target="_blank"
               rel="noopener"
-              className="hidden items-center gap-2 px-2 mono text-[0.8rem] text-graphite transition hover:text-coal xl:flex"
+              className="hidden items-center gap-2 px-2 text-[0.85rem] font-medium text-graphite transition hover:text-coal xl:flex"
             >
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1f9e57] opacity-60" />
@@ -115,7 +115,7 @@ export function Header() {
             </Link>
             <button
               type="button"
-              className="relative grid h-11 w-11 cursor-pointer place-items-center rounded-full border-[1.5px] border-coal text-coal transition hover:bg-coal hover:text-paper lg:hidden"
+              className="relative grid h-11 w-11 cursor-pointer place-items-center rounded-xl border border-rule bg-white text-coal transition hover:bg-paper-2 lg:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -144,7 +144,7 @@ export function Header() {
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline gap-4 py-4 font-grotesk text-[2.1rem] leading-none font-bold tracking-[-0.04em] text-coal"
+                  className="flex items-baseline gap-4 py-4 font-grotesk text-[1.6rem] leading-none font-bold tracking-[-0.02em] text-coal"
                   style={{ animation: `fade-up .5s ${i * 45}ms cubic-bezier(.2,.7,.2,1) both` }}
                 >
                   <span className="mono text-xs font-normal tracking-normal text-graphite">0{i + 1}</span>

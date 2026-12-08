@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, safe } from "@/lib/queries";
-import { ProjectCover, SampleTag } from "@/components/ProjectCard";
+import { BrowserFrame, ProjectCover, SampleTag } from "@/components/ProjectCard";
 import { JsonLd } from "@/components/JsonLd";
 import { ArrowRight, External } from "@/components/Icons";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
@@ -35,12 +35,12 @@ export default async function ProjectPage({ params }: Props) {
         ])}
       />
       <div className="wrap max-w-5xl">
-        <Link href="/projects" className="mono text-[0.78rem] text-graphite transition hover:text-coal">
+        <Link href="/projects" className="text-sm font-medium text-graphite transition hover:text-coal">
           ← All projects
         </Link>
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <span className="mono text-[0.75rem] tracking-[0.1em] text-graphite uppercase">{p.category}</span>
-          {p.isSample && <SampleTag />}
+          <span className="text-sm font-semibold text-signal-ink">{p.category}</span>
+          {p.isSample && <SampleTag className="ring-rule" />}
         </div>
         <h1 className="mt-4 display-lg">{p.title}</h1>
         {p.isSample && (
@@ -49,11 +49,11 @@ export default async function ProjectPage({ params }: Props) {
           </p>
         )}
         {!p.isSample && <p className="mt-4 text-graphite">A real website designed and built by WebDoorstep.</p>}
-        <div className="relative mt-10 overflow-hidden rounded-2xl border-[6px] border-coal bg-coal">
+        <BrowserFrame className="mt-10 shadow-[0_40px_80px_-30px_rgba(11,19,36,.35)]">
           <div className="relative aspect-[16/10] overflow-hidden rounded-[0.6rem] bg-paper-2">
             <ProjectCover imageId={p.imageId} title={p.title} priority />
           </div>
-        </div>
+        </BrowserFrame>
         <div className="mt-10 max-w-3xl space-y-4 text-lg leading-relaxed whitespace-pre-line text-coal/85">
           {p.description}
         </div>

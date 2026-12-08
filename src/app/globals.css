@@ -22,21 +22,19 @@
   --color-night-3: #101828;
   --color-fog: #94a3b8;
   --color-snow: #e8edf6;
-  /* Public site: warm paper, coal ink, one signal accent */
-  --color-paper: #f4f0e8;
-  --color-paper-2: #ebe5d8;
-  --color-card: #fbf9f4;
-  --color-coal: #141312;
-  --color-coal-2: #23211f;
-  --color-graphite: #5a554e;
-  --color-rule: #d9d2c3;
-  --color-signal: #ff4d1a;
-  --color-signal-ink: #c1360c;
+  /* Public site: white, deep navy ink, one orange accent */
+  --color-paper: #ffffff;
+  --color-paper-2: #f5f7fb;
+  --color-card: #ffffff;
+  --color-coal: #0b1324;
+  --color-coal-2: #1b2640;
+  --color-graphite: #4b5768;
+  --color-rule: #e4e8ef;
+  --color-signal: #f26522;
+  --color-signal-ink: #c2410c;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Sora", "Inter Variable", ui-sans-serif, sans-serif;
-  --font-grotesk: "Bricolage Grotesque Variable", "Inter Variable", ui-sans-serif, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+  --font-grotesk: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, sans-serif;
 }
 
 html {
@@ -102,8 +100,8 @@ h4 {
 }
 
 /* ======================================================
-   Public site theme: editorial / Swiss.
-   Light paper, coal type, hairline rules, one signal accent.
+   Public site theme: clean, professional agency.
+   White surfaces, deep navy type, soft shadows, one orange accent.
    Admin keeps its own light theme.
    ====================================================== */
 @utility no-scrollbar {
@@ -119,69 +117,55 @@ body:has(.site-theme) {
 .site-theme {
   background: var(--color-paper);
   color: var(--color-coal);
-  font-feature-settings: "ss01", "cv11";
 }
 .site-theme :is(h1, h2, h3, h4) {
   font-family: var(--font-grotesk);
   color: var(--color-coal);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
   font-weight: 700;
 }
 .site-theme ::selection {
-  background: var(--color-signal);
-  color: #fff;
+  background: rgba(242, 101, 34, 0.2);
 }
 .site-theme :focus-visible {
   outline: 2px solid var(--color-signal);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
-/* Display type */
+/* Headings */
 @utility display-xl {
   font-family: var(--font-grotesk);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 0.9;
-  font-size: clamp(2.4rem, 10.4vw, 10.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  font-size: clamp(2.35rem, 5vw, 4.1rem);
 }
 @utility display-lg {
   font-family: var(--font-grotesk);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-  font-size: clamp(2.5rem, 6.4vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-size: clamp(2.2rem, 4.2vw, 3.5rem);
 }
 @utility display-md {
   font-family: var(--font-grotesk);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  font-size: clamp(1.85rem, 3vw, 2.6rem);
 }
-/* The serif italic accent word */
+/* Highlighted words in headings */
 @utility serif-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  color: var(--color-signal);
 }
 @utility mono {
-  font-family: var(--font-mono);
-  font-feature-settings: "zero";
+  font-family: var(--font-sans);
 }
 
-/* Small mono label like "(02) — Services" */
+/* Section label: small pill */
 .site-theme .eyebrow {
-  @apply mb-5 inline-flex items-center gap-2.5 text-[0.72rem] font-medium tracking-[0.14em] text-graphite uppercase;
-  font-family: var(--font-mono);
-}
-.site-theme .eyebrow::before {
-  content: "";
-  width: 0.55rem;
-  height: 0.55rem;
-  background: var(--color-signal);
-  border-radius: 1px;
+  @apply mb-4 inline-flex items-center gap-2 rounded-full border border-signal/20 bg-signal/[.07] px-3 py-1 text-[0.8rem] font-semibold tracking-normal text-signal-ink normal-case;
 }
 
 .site-theme .text-muted {
@@ -190,43 +174,30 @@ body:has(.site-theme) {
 
 /* Buttons */
 .site-theme .btn {
-  @apply rounded-full font-semibold;
+  @apply rounded-xl font-semibold;
   transition:
     transform 0.2s ease,
     background-color 0.2s ease,
     color 0.2s ease,
-    border-color 0.2s ease;
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
   cursor: pointer;
 }
 .site-theme .btn:hover {
   transform: translateY(-1px);
 }
 .site-theme .btn:active {
-  transform: translateY(0) scale(0.98);
+  transform: none;
 }
 .site-theme .btn-primary {
-  background: var(--color-coal);
-  color: var(--color-paper);
-  box-shadow: none;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.site-theme .btn-primary::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
   background: var(--color-signal);
-  transform: translateY(101%);
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  color: #fff;
+  box-shadow:
+    0 1px 2px rgba(11, 19, 36, 0.08),
+    0 8px 20px -8px rgba(242, 101, 34, 0.55);
 }
 .site-theme .btn-primary:hover {
-  background: var(--color-coal);
-  color: #fff;
-}
-.site-theme .btn-primary:hover::before {
-  transform: translateY(0);
+  background: #e0561a;
 }
 .site-theme .btn-signal {
   @apply btn;
@@ -234,18 +205,14 @@ body:has(.site-theme) {
   color: #fff;
 }
 .site-theme .btn-signal:hover {
-  background: var(--color-signal-ink);
+  background: #e0561a;
 }
-.site-theme .btn-outline {
-  @apply border-coal/80 bg-transparent text-coal hover:bg-coal hover:text-paper;
-  border-width: 1.5px;
-}
+.site-theme .btn-outline,
 .site-theme .btn-ghost {
-  @apply border-coal/80 bg-transparent text-coal backdrop-blur-none hover:bg-coal hover:text-paper;
-  border-width: 1.5px;
+  @apply border border-rule bg-white text-coal shadow-[0_1px_2px_rgba(11,19,36,.06)] backdrop-blur-none hover:border-coal/30 hover:bg-paper-2;
 }
 .site-theme .btn-dark {
-  @apply bg-coal text-paper hover:bg-coal-2;
+  @apply bg-coal text-white hover:bg-coal-2;
 }
 .site-theme .btn-wa {
   @apply btn bg-[#1f9e57] text-white hover:bg-[#178348];
@@ -259,12 +226,15 @@ body:has(.site-theme) {
   @apply text-coal;
 }
 .site-theme .input {
-  @apply rounded-xl border-rule bg-card text-coal placeholder:text-graphite/60 focus:border-coal focus:ring-coal/10;
+  @apply rounded-xl border-rule bg-white text-coal placeholder:text-graphite/60 focus:border-signal focus:ring-signal/15;
 }
 
 /* Surfaces */
 @utility panel {
-  @apply relative rounded-3xl border border-rule bg-card;
+  @apply relative rounded-2xl border border-rule bg-card;
+  box-shadow:
+    0 1px 2px rgba(11, 19, 36, 0.04),
+    0 8px 24px -12px rgba(11, 19, 36, 0.08);
 }
 @utility rule-t {
   border-top: 1px solid var(--color-rule);
@@ -276,26 +246,20 @@ body:has(.site-theme) {
 /* Hover lift for cards */
 @utility lift {
   transition:
-    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 22px 40px -28px rgba(20, 19, 18, 0.45);
-    border-color: var(--color-coal);
+    transform: translateY(-3px);
+    box-shadow: 0 24px 48px -24px rgba(11, 19, 36, 0.25);
+    border-color: rgba(242, 101, 34, 0.35);
   }
 }
 
-/* Faint paper grain, cheap and static */
-.grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Soft dotted backdrop for the hero */
+@utility bg-dots {
+  background-image: radial-gradient(rgba(11, 19, 36, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 /* Reveal on scroll (see components/Reveal.tsx) */
