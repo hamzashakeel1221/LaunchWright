@@ -1,0 +1,14 @@
+# Headers for static files (JS, CSS, icons) that Cloudflare serves directly, without going
+# through Next.js. Pages get their headers from next.config.ts and src/middleware.ts.
+# https://developers.cloudflare.com/workers/static-assets/headers/
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Resource-Policy: same-site
+
+# Build files have a content hash in their name, so they never change.
+# https://opennext.js.org/cloudflare/caching#static-assets-caching
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
