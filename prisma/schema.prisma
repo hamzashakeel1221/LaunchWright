@@ -1,5 +1,9 @@
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  // The query compiler build tuned for size (about half the WebAssembly of "fast"), which keeps
+  // the Cloudflare Worker small and quick to start. This site's queries are simple, so the
+  // slightly slower query planning is not noticeable.
+  compilerBuild = "small"
 }
 
 datasource db {
