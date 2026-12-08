@@ -1,5 +1,6 @@
 import "server-only";
 import { prisma } from "./db";
+import { logger } from "./logger";
 
 const projectCardSelect = {
   slug: true, title: true, category: true, description: true, isSample: true, imageId: true,
@@ -41,7 +42,7 @@ export async function safe<T>(p: Promise<T>, fallback: T): Promise<T> {
   try {
     return await p;
   } catch (err) {
-    console.error("[db]", err instanceof Error ? err.message : err);
+    logger.error({ err }, "public page query failed, showing fallback");
     return fallback;
   }
 }

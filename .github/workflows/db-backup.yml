@@ -1,0 +1,42 @@
+name: Database backup
+
+# Every night at 03:15 UTC, plus a "Run workflow" button for an on-demand backup.
+on:
+  schedule:
+    - cron: "15 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check secrets
+        id: check
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::warning::Add DATABASE_URL and BACKUP_PASSPHRASE repository secrets to turn on nightly backups."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v7
+        if: steps.check.outputs.skip != 'true'
+      - name: Install MySQL client
+        if: steps.check.outputs.skip != 'true'
+        run: command -v mysqldump || (sudo apt-get update && sudo apt-get install -y mysql-client)
+      - name: Dump, compress and encrypt
+        if: steps.check.outputs.skip != 'true'
+        run: bash scripts/backup-db.sh backups
+      # The file is AES-256 encrypted, so it is safe to keep as a workflow artifact even on a public repository.
+      - uses: actions/upload-artifact@v7
+        if: steps.check.outputs.skip != 'true'
+        with:
+          name: db-backup-${{ github.run_id }}
+          path: backups/*.sql.gz.gpg
+          retention-days: 30
+          if-no-files-found: error

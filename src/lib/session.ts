@@ -41,7 +41,8 @@ export async function verifySessionToken(token: string | undefined) {
 
 export const sessionCookieOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
+  // Secure everywhere except a local production build served over plain http (E2E tests).
+  secure: process.env.NODE_ENV === "production" && !(process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("http://"),
   sameSite: "lax" as const,
   path: "/",
   maxAge: MAX_AGE_SECONDS,

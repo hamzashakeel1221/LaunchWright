@@ -1,0 +1,4 @@
+10055	WARN	(CSP: 'unsafe-inline' is needed for Next.js inline scripts and styles)
+10049	IGNORE	(Storable and cacheable content: public pages are cached at the edge on purpose)
+10027	IGNORE	(Information disclosure - suspicious comments: false positives in minified Next.js chunks)
+10109	IGNORE	(Modern web application: informational only)

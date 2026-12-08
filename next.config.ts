@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
+import { withSentryConfig } from "@sentry/nextjs/config";
 
 const isDev = process.env.NODE_ENV !== "production";
+// Local production builds served over plain http (E2E tests) must not ask browsers to upgrade to
+// https: Safari/WebKit applies that even to localhost and every script would fail to load.
+const servedOverHttp = (process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("http://");
 
 // Content Security Policy. Next.js adds small inline scripts and styles to every page,
 // so 'unsafe-inline' stays on for those; everything else may only load from this site.
@@ -18,7 +22,7 @@ const csp = [
   "form-action 'self'",
   "frame-ancestors 'none'",
   "manifest-src 'self'",
-  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+  ...(isDev || servedOverHttp ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const securityHeaders = [
@@ -58,4 +62,16 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Sentry wraps the build: it uploads source maps (only when SENTRY_AUTH_TOKEN is set) so stack
+// traces show the original TypeScript, and serves /monitoring so browser error reports reach
+// Sentry through this site (no extra CSP entry, not blocked by ad blockers).
+export default withSentryConfig(nextConfig, {
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  silent: !process.env.CI,
+  widenClientFileUpload: true,
+  tunnelRoute: "/monitoring",
+  sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN },
+  telemetry: false,
+});
