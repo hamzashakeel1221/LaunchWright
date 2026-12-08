@@ -44,6 +44,18 @@ Pages that show projects and reviews are rendered on demand and kept in Cloudfla
 
 `netlify.toml` is kept so the old Netlify deploy keeps working until it is switched off.
 
+## Quality, security and monitoring
+
+TypeScript strict mode, ESLint, Prettier (Tailwind class sorting), Husky pre-commit hooks, Zod validation,
+Pino logging, Sentry, Upstash rate limiting, nightly encrypted backups, CodeQL, SonarQube, Dependabot,
+OWASP ZAP, Vitest and Playwright, all run by GitHub Actions. Setup steps and the keys each service needs
+are in [docs/production-setup.md](docs/production-setup.md).
+
+```bash
+npm run check      # types, lint, formatting, unit tests
+npm run test:e2e   # end-to-end tests on desktop and iPhone
+```
+
 ## Changing contact details
 
 Edit `src/lib/site.ts` (phone, WhatsApp, email).
