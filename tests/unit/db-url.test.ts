@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanDatabaseUrl, isTidbHost, tidbServerlessUrl, withPoolParams } from "@/lib/db-url";
+import { cleanDatabaseUrl, isTidbHost, tidbServerlessUrl, mysqlPoolConfig } from "@/lib/db-url";
 
 describe("cleanDatabaseUrl", () => {
   it("strips pasted quotes and a DATABASE_URL= prefix", () => {
@@ -7,29 +7,40 @@ describe("cleanDatabaseUrl", () => {
   });
 });
 
-describe("withPoolParams", () => {
-  it("adds a connection pool cap and timeouts", () => {
-    const u = new URL(withPoolParams("mysql://u:p@localhost:3306/app", "8"));
-    expect(u.searchParams.get("connection_limit")).toBe("8");
-    expect(u.searchParams.get("pool_timeout")).toBe("20");
-    expect(u.searchParams.get("connect_timeout")).toBe("10");
+describe("mysqlPoolConfig", () => {
+  it("parses the URL and caps the pool", () => {
+    expect(mysqlPoolConfig("mysql://us%40r:p%3Ass@db.example.com:3307/app", "8")).toEqual({
+      host: "db.example.com",
+      port: 3307,
+      user: "us@r",
+      password: "p:ss",
+      database: "app",
+      connectionLimit: 8,
+      acquireTimeout: 20_000,
+      connectTimeout: 10_000,
+      allowPublicKeyRetrieval: true,
+    });
   });
 
-  it("defaults to 5 connections", () => {
-    expect(new URL(withPoolParams("mysql://u:p@localhost/app", undefined)).searchParams.get("connection_limit")).toBe(
-      "5",
-    );
+  it("defaults to port 3306 and 5 connections", () => {
+    const c = mysqlPoolConfig("mysql://u:p@localhost/app", undefined);
+    expect(c?.port).toBe(3306);
+    expect(c?.connectionLimit).toBe(5);
   });
 
-  it("keeps values already in the URL", () => {
-    const u = new URL(withPoolParams("mysql://u:p@localhost/app?connection_limit=2&sslaccept=strict", "8"));
-    expect(u.searchParams.get("connection_limit")).toBe("2");
-    expect(u.searchParams.get("sslaccept")).toBe("strict");
+  it("prefers connection_limit from the URL", () => {
+    expect(mysqlPoolConfig("mysql://u:p@localhost/app?connection_limit=2", "8")?.connectionLimit).toBe(2);
   });
 
-  it("leaves non-MySQL or broken URLs alone", () => {
-    expect(withPoolParams("not a url")).toBe("not a url");
-    expect(withPoolParams("postgres://x@y/z")).toBe("postgres://x@y/z");
+  it("turns on TLS when the URL asks for it", () => {
+    const c = mysqlPoolConfig("mysql://u:p@host:4000/app?sslaccept=strict");
+    expect(c?.ssl).toBe(true);
+    expect(c?.allowPublicKeyRetrieval).toBeUndefined();
+  });
+
+  it("returns null for non-MySQL or broken URLs", () => {
+    expect(mysqlPoolConfig("not a url")).toBeNull();
+    expect(mysqlPoolConfig("postgres://x@y/z")).toBeNull();
   });
 });
 

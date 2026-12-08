@@ -8,30 +8,55 @@ export function cleanDatabaseUrl(raw: string | undefined): string {
   return v;
 }
 
+export type MysqlPoolConfig = {
+  host: string;
+  port: number;
+  user: string;
+  password: string;
+  database: string;
+  connectionLimit: number;
+  acquireTimeout: number;
+  connectTimeout: number;
+  ssl?: boolean;
+  allowPublicKeyRetrieval?: boolean;
+};
+
 /**
- * Connection pool settings for a direct MySQL connection (local, VPS or any host with TCP).
+ * Connection pool settings for a direct MySQL connection (local, VPS or any host with TCP),
+ * used with Prisma's MariaDB driver adapter.
  *
- * Prisma keeps one pool per running server. Capping it stops a traffic spike from opening
- * more connections than MySQL allows ("Too many connections"): extra queries wait in line
- * for up to `pool_timeout` seconds instead. Values already in the URL win.
- *
- * DATABASE_POOL_SIZE sets the cap (default 5, a safe size for free MySQL plans that allow
- * 25-50 connections in total).
+ * Capping the pool stops a traffic spike from opening more connections than MySQL allows
+ * ("Too many connections"): extra queries wait in line for up to 20 seconds instead.
+ * DATABASE_POOL_SIZE (or `connection_limit` in the URL) sets the cap; default 5, a safe size
+ * for free MySQL plans that allow 25-50 connections in total.
+ * TLS is used when the URL asks for it (`sslaccept`, `ssl`, `sslmode` or `ssl-mode`).
  */
-export function withPoolParams(url: string, poolSize = process.env.DATABASE_POOL_SIZE): string {
+export function mysqlPoolConfig(url: string, poolSize = process.env.DATABASE_POOL_SIZE): MysqlPoolConfig | null {
   let u: URL;
   try {
     u = new URL(url);
   } catch {
-    return url;
+    return null;
   }
-  if (u.protocol !== "mysql:") return url;
-  const size = Number(poolSize);
-  if (!u.searchParams.has("connection_limit"))
-    u.searchParams.set("connection_limit", String(Number.isInteger(size) && size > 0 ? size : 5));
-  if (!u.searchParams.has("pool_timeout")) u.searchParams.set("pool_timeout", "20");
-  if (!u.searchParams.has("connect_timeout")) u.searchParams.set("connect_timeout", "10");
-  return u.toString();
+  if (u.protocol !== "mysql:" && u.protocol !== "mariadb:") return null;
+  const q = u.searchParams;
+  const fromUrl = Number(q.get("connection_limit"));
+  const fromEnv = Number(poolSize);
+  const limit =
+    Number.isInteger(fromUrl) && fromUrl > 0 ? fromUrl : Number.isInteger(fromEnv) && fromEnv > 0 ? fromEnv : 5;
+  const sslParam = (q.get("sslaccept") ?? q.get("ssl") ?? q.get("sslmode") ?? q.get("ssl-mode") ?? "").toLowerCase();
+  const ssl = sslParam !== "" && !["false", "0", "disabled", "disable"].includes(sslParam);
+  return {
+    host: u.hostname,
+    port: Number(u.port) || 3306,
+    user: decodeURIComponent(u.username),
+    password: decodeURIComponent(u.password),
+    database: decodeURIComponent(u.pathname.replace(/^\//, "")),
+    connectionLimit: limit,
+    acquireTimeout: 20_000,
+    connectTimeout: 10_000,
+    ...(ssl ? { ssl: true } : { allowPublicKeyRetrieval: true }),
+  };
 }
 
 const SYSTEM_DATABASES = new Set(["sys", "mysql", "information_schema", "performance_schema", "metrics_schema"]);

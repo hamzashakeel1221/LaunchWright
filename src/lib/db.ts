@@ -1,13 +1,14 @@
 import { PrismaClient } from "@prisma/client";
+import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { PrismaTiDBCloud } from "@tidbcloud/prisma-adapter";
-import { cleanDatabaseUrl, tidbServerlessUrl, withPoolParams } from "./db-url";
+import { cleanDatabaseUrl, mysqlPoolConfig, tidbServerlessUrl } from "./db-url";
 import { logger } from "./logger";
 
 /**
  * On Cloudflare there are no raw TCP database connections, so when the database is
  * TiDB Cloud we talk to it over HTTPS with TiDB's serverless driver (TiDB pools the
  * connections on its side). Anywhere else (local MySQL/MariaDB, a VPS) Prisma connects
- * directly with a capped connection pool, see withPoolParams.
+ * over TCP with the MariaDB driver adapter and a capped connection pool, see mysqlPoolConfig.
  */
 
 const isWorkers = () => typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers";
@@ -31,10 +32,14 @@ function createClient(): { client: PrismaClient; viaAdapter: boolean } {
       "DATABASE_URL is not a TiDB Cloud URL; Workers cannot open direct MySQL connections",
     );
   }
-  const url = value ? withPoolParams(value) : undefined;
+  const pool = mysqlPoolConfig(value);
   return {
     client: new PrismaClient({
-      ...(url ? { datasources: { db: { url } } } : {}),
+      // Prisma 7 always connects through a driver adapter. With no usable URL, queries fail
+      // with a clear connection error (public pages fall back to empty lists).
+      adapter: new PrismaMariaDb(
+        pool ?? { host: "127.0.0.1", port: 3306, user: "", password: "", database: "", connectionLimit: 1 },
+      ),
       log: [
         { level: "warn", emit: "event" },
         { level: "error", emit: "event" },

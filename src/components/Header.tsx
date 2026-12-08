@@ -36,7 +36,12 @@ export function Header() {
     };
   }, [open]);
 
-  useEffect(() => setOpen(false), [pathname]);
+  // Close the mobile menu after navigating (state adjusted during render, not in an effect).
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setOpen(false);
+  }
 
   const isActive = useCallback(
     (href: string) => (href.startsWith("/#") ? false : pathname === href || pathname.startsWith(href + "/")),
