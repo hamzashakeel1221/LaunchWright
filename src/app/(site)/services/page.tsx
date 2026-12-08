@@ -20,7 +20,7 @@ export default function ServicesPage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])} />
       <PageHero
         eyebrow="Services"
-        title={<>Website services that <span className="text-gradient">grow your business</span></>}
+        title={<>Website services that <span className="serif-accent text-signal">grow your business.</span></>}
         lead="From your first website to an online store, a redesign or ongoing care: one team handles design, development, SEO and launch, for businesses anywhere in the world."
         crumbs={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }]}
       />
@@ -28,16 +28,17 @@ export default function ServicesPage() {
         <div className="wrap grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {servicesData.map((s, i) => (
             <Reveal key={s.slug} delay={(i % 3) * 90}>
-              <Link href={`/services/${s.slug}`} data-spotlight data-tilt="4" className="group panel flex h-full flex-col p-7 transition-colors hover:border-white/20 sm:p-8">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/[.08] to-white/[.02] text-amber shadow-[0_0_30px_-8px_rgba(255,140,70,.6)]">
-                  <ServiceIcon icon={s.icon} className="h-7 w-7" />
+              <Link href={`/services/${s.slug}`} className="group panel lift flex h-full flex-col p-7 sm:p-8">
+                <span className="flex items-center justify-between">
+                  <span className="mono text-xs text-graphite">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-coal text-paper transition group-hover:bg-signal group-hover:text-white"><ServiceIcon icon={s.icon} className="h-6 w-6" /></span>
                 </span>
                 <h2 className="mt-7 text-2xl font-bold">{s.name}</h2>
-                <p className="mt-3 text-fog">{s.short}</p>
-                <ul className="mt-6 space-y-2 text-sm text-snow/80">
-                  {s.included.slice(0, 4).map((x) => <li key={x} className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-amber" />{x}</li>)}
+                <p className="mt-3 text-graphite">{s.short}</p>
+                <ul className="mt-6 border-t border-rule text-sm">
+                  {s.included.slice(0, 4).map((x) => <li key={x} className="flex items-center gap-2.5 border-b border-rule py-2.5"><span className="h-1.5 w-1.5 rounded-[1px] bg-signal" />{x}</li>)}
                 </ul>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-8 text-sm font-semibold text-amber transition-all group-hover:gap-2.5">Learn more <ArrowRight /></span>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-8 text-sm font-semibold text-coal transition-all group-hover:gap-2.5">Learn more <ArrowRight /></span>
               </Link>
             </Reveal>
           ))}

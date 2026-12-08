@@ -1,17 +1,17 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
 import { site, whatsappLink, whatsappMessage } from "@/lib/site";
 import { ArrowRight, WhatsApp } from "./Icons";
 
 const links = [
   { href: "/services", label: "Services" },
-  { href: "/#process", label: "Process" },
   { href: "/projects", label: "Work" },
+  { href: "/#process", label: "Process" },
+  { href: "/#packages", label: "Pricing" },
   { href: "/reviews", label: "Reviews" },
-  { href: "/#faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -19,9 +19,11 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const listRef = useRef<HTMLUListElement>(null);
+  const [bar, setBar] = useState<{ x: number; w: number; show: boolean }>({ x: 0, w: 0, show: false });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -34,73 +36,102 @@ export function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const active = (href: string) => (href.startsWith("/#") ? false : pathname === href || pathname.startsWith(href + "/"));
+  const isActive = useCallback(
+    (href: string) => (href.startsWith("/#") ? false : pathname === href || pathname.startsWith(href + "/")),
+    [pathname],
+  );
+
+  // "Limelight" indicator: a bar that slides to the hovered link and rests on the current page.
+  const moveTo = useCallback((el: HTMLElement | null) => {
+    const list = listRef.current;
+    if (!list || !el) return setBar((b) => ({ ...b, show: false }));
+    const a = el.getBoundingClientRect();
+    const l = list.getBoundingClientRect();
+    setBar({ x: a.left - l.left, w: a.width, show: true });
+  }, []);
+  const rest = useCallback(() => {
+    const current = listRef.current?.querySelector<HTMLElement>("[aria-current='page']") ?? null;
+    moveTo(current);
+  }, [moveTo]);
+  useEffect(() => {
+    rest();
+    window.addEventListener("resize", rest);
+    return () => window.removeEventListener("resize", rest);
+  }, [rest, pathname]);
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-        <nav
-          aria-label="Main"
-          className={`mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border px-3 pl-4 transition-all duration-500 sm:px-4 sm:pl-5 ${
-            scrolled || open
-              ? "border-white/10 bg-night/70 shadow-[0_20px_50px_-20px_rgba(0,0,0,.8)] backdrop-blur-xl backdrop-saturate-150"
-              : "border-transparent bg-transparent"
-          }`}
-        >
-          <Link href="/" aria-label={`${site.name} home`} onClick={() => setOpen(false)}>
+      <header className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${scrolled || open ? "border-b border-rule bg-paper/90 backdrop-blur-md" : "border-b border-transparent"}`}>
+        <nav aria-label="Main" className="wrap flex h-[4.25rem] items-center justify-between gap-6">
+          <Link href="/" aria-label={`${site.name} home`} onClick={() => setOpen(false)} className="rounded-lg">
             <Logo />
           </Link>
-          <ul className="hidden items-center gap-1 rounded-full border border-white/[.07] bg-white/[.03] p-1 lg:flex">
+
+          <ul ref={listRef} onMouseLeave={rest} className="relative hidden items-center lg:flex">
             {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className={`rounded-full px-4 py-2 text-[0.9rem] font-medium transition ${active(l.href) ? "bg-white/10 text-white" : "text-fog hover:text-white"}`}
+                  aria-current={isActive(l.href) ? "page" : undefined}
+                  onMouseEnter={(e) => moveTo(e.currentTarget)}
+                  onFocus={(e) => moveTo(e.currentTarget)}
+                  className={`block px-3.5 py-2 text-[0.93rem] font-medium transition-colors ${isActive(l.href) ? "text-coal" : "text-graphite hover:text-coal"}`}
                 >
                   {l.label}
                 </Link>
               </li>
             ))}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-[0.2rem] left-0 h-[3px] rounded-full bg-signal transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(.2,.7,.2,1)]"
+              style={{ width: bar.w - 28, transform: `translateX(${bar.x + 14}px)`, opacity: bar.show ? 1 : 0 }}
+            />
           </ul>
+
           <div className="flex items-center gap-2">
-            <Link href="/contact" data-magnetic className="btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex">
+            <a href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener" className="mono hidden items-center gap-2 px-2 text-[0.8rem] text-graphite transition hover:text-coal xl:flex">
+              <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1f9e57] opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#1f9e57]" /></span>
+              Replies within 24h
+            </a>
+            <Link href="/contact" className="btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex">
               Get a free quote <ArrowRight />
             </Link>
             <button
               type="button"
-              className="relative grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[.04] text-white transition hover:bg-white/10 lg:hidden"
+              className="relative grid h-11 w-11 cursor-pointer place-items-center rounded-full border-[1.5px] border-coal text-coal transition hover:bg-coal hover:text-paper lg:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
+              aria-controls="mobile-menu"
               onClick={() => setOpen((o) => !o)}
             >
-              <span className={`absolute h-0.5 w-5 rounded bg-current transition duration-300 ${open ? "rotate-45" : "-translate-y-1.5"}`} />
-              <span className={`absolute h-0.5 w-5 rounded bg-current transition duration-300 ${open ? "scale-x-0 opacity-0" : ""}`} />
-              <span className={`absolute h-0.5 w-5 rounded bg-current transition duration-300 ${open ? "-rotate-45" : "translate-y-1.5"}`} />
+              <span className={`absolute h-[2px] w-[1.1rem] rounded bg-current transition duration-300 ${open ? "rotate-45" : "-translate-y-[4px]"}`} />
+              <span className={`absolute h-[2px] w-[1.1rem] rounded bg-current transition duration-300 ${open ? "-rotate-45" : "translate-y-[4px]"}`} />
             </button>
           </div>
         </nav>
       </header>
+
       {open && (
-        <div className="animate-slide-down fixed inset-0 z-40 overflow-y-auto bg-night/95 px-5 pt-24 pb-10 backdrop-blur-xl lg:hidden">
-          <div className="pointer-events-none absolute -top-20 right-0 h-72 w-72 rounded-full bg-flame/25 blur-[100px]" />
-          <ul className="relative flex flex-col">
+        <div id="mobile-menu" className="animate-slide-down fixed inset-0 z-40 flex flex-col overflow-y-auto bg-paper px-5 pt-24 pb-10 lg:hidden">
+          <p className="eyebrow">Menu</p>
+          <ul className="flex flex-col border-t border-rule">
             {links.map((l, i) => (
-              <li key={l.href} className="border-b border-white/[.07]">
+              <li key={l.href} className="border-b border-rule">
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between py-4 font-display text-[1.7rem] font-semibold text-white"
-                  style={{ animation: `rise .5s ${i * 50}ms cubic-bezier(.2,.7,.2,1) both` }}
+                  className="flex items-baseline gap-4 py-4 font-grotesk text-[2.1rem] leading-none font-bold tracking-[-0.04em] text-coal"
+                  style={{ animation: `fade-up .5s ${i * 45}ms cubic-bezier(.2,.7,.2,1) both` }}
                 >
+                  <span className="mono text-xs font-normal tracking-normal text-graphite">0{i + 1}</span>
                   {l.label}
-                  <span className="grid h-9 w-9 place-items-center rounded-full bg-white/[.06] text-amber"><ArrowRight /></span>
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="relative mt-8 grid gap-3">
-            <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary h-14 w-full text-base">Get a free quote</Link>
-            <a href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener" className="btn h-14 w-full bg-[#25D366] text-base text-white">
+          <div className="mt-auto grid gap-3 pt-10">
+            <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary h-14 w-full text-base">Get a free quote <ArrowRight /></Link>
+            <a href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener" className="btn-wa h-14 w-full text-base">
               <WhatsApp className="h-5 w-5" /> {site.phoneDisplay}
             </a>
           </div>

@@ -10,9 +10,9 @@ export function ContactForm() {
   if (state?.ok) {
     return (
       <div className="panel p-8 text-center">
-        <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-amber to-flame text-white">✓</div>
+        <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-full bg-signal text-white">✓</div>
         <h3 className="text-xl">Message sent</h3>
-        <p className="mt-2 text-fog">{state.message}</p>
+        <p className="mt-2 text-graphite">{state.message}</p>
       </div>
     );
   }

@@ -22,14 +22,14 @@ export default async function ReviewsPage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Reviews", path: "/reviews" }])} />
       <PageHero
         eyebrow="Reviews"
-        title={<>What our clients <span className="text-gradient">say</span></>}
+        title={<>What our clients <span className="serif-accent text-signal">say.</span></>}
         lead="Every review on this page was written by a real visitor and checked before it was published."
         crumbs={[{ name: "Home", href: "/" }, { name: "Reviews", href: "/reviews" }]}
       >
         {stats.count > 0 && (
-          <p className="animate-rise mt-8 flex flex-wrap items-center gap-3 text-fog [animation-delay:240ms]">
+          <p className="animate-rise mt-8 flex flex-wrap items-center gap-3 text-graphite [animation-delay:240ms]">
             <Stars rating={Math.round(stats.average)} className="h-5 w-5" />
-            <span><strong className="text-white">{stats.average.toFixed(1)}</strong> out of 5 from {stats.count} review{stats.count === 1 ? "" : "s"}</span>
+            <span><strong className="text-coal">{stats.average.toFixed(1)}</strong> out of 5 from {stats.count} review{stats.count === 1 ? "" : "s"}</span>
           </p>
         )}
       </PageHero>
@@ -40,16 +40,16 @@ export default async function ReviewsPage() {
               {reviews.map((r, i) => <Reveal key={r.id} delay={(i % 3) * 80}><ReviewCard r={r} /></Reveal>)}
             </div>
           ) : (
-            <div className="panel p-10 text-center text-fog">We&apos;re a new studio, so there are no reviews yet. If we&apos;ve built a website for you, we&apos;d love to hear how it went below.</div>
+            <div className="border-y border-coal py-14 text-center text-graphite">We&apos;re a new studio, so there are no reviews yet. If we&apos;ve built a website for you, we&apos;d love to hear how it went below.</div>
           )}
         </div>
       </section>
-      <section id="write" className="scroll-mt-24 border-t border-white/[.06] py-20 md:py-28">
+      <section id="write" className="scroll-mt-24 border-t border-coal bg-paper-2/60 py-20 md:py-28">
         <div className="wrap grid gap-10 md:grid-cols-[.8fr_1.2fr]">
           <div>
             <span className="eyebrow">Leave a review</span>
-            <h2 className="text-3xl font-bold sm:text-4xl">Worked with us? Tell us how it went.</h2>
-            <p className="mt-4 text-fog">Your review will appear on this page after we check it. We never edit what you write.</p>
+            <h2 className="display-md">Worked with us? Tell us how it went.</h2>
+            <p className="mt-4 text-graphite">Your review will appear on this page after we check it. We never edit what you write.</p>
           </div>
           <ReviewForm />
         </div>

@@ -11,17 +11,16 @@ export type ReviewCardData = {
 
 export function ReviewCard({ r }: { r: ReviewCardData }) {
   return (
-    <figure data-spotlight className="panel relative flex h-full flex-col p-6 sm:p-7">
-      <span className="absolute top-3 right-6 font-display text-7xl leading-none text-white/[.06]">”</span>
+    <figure className="panel flex h-full flex-col p-6 sm:p-8">
       <Stars rating={r.rating} />
-      <blockquote className="mt-4 flex-1 whitespace-pre-line text-snow/90">“{r.comment}”</blockquote>
-      <figcaption className="mt-6 flex items-center gap-3 border-t border-white/[.07] pt-5">
-        <span className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-amber via-flame to-violet font-display font-bold text-white">
+      <blockquote className="mt-5 flex-1 font-serif text-[1.45rem] leading-snug whitespace-pre-line text-coal italic">“{r.comment}”</blockquote>
+      <figcaption className="mt-7 flex items-center gap-3 border-t border-rule pt-5">
+        <span className="grid h-10 w-10 place-items-center rounded-full bg-coal font-grotesk font-bold text-paper">
           {r.name.trim().charAt(0).toUpperCase()}
         </span>
         <span>
-          <span className="block font-semibold text-white">{r.name}</span>
-          {r.businessName && <span className="block text-sm text-fog">{r.businessName}</span>}
+          <span className="block font-semibold text-coal">{r.name}</span>
+          {r.businessName && <span className="block text-sm text-graphite">{r.businessName}</span>}
         </span>
       </figcaption>
     </figure>

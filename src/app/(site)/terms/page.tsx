@@ -16,7 +16,7 @@ export default function TermsPage() {
     <>
       <PageHero eyebrow="Legal" title="Terms of Service" lead={`Last updated ${updated}. The basics of working with us, in plain language.`} crumbs={[{ name: "Home", href: "/" }, { name: "Terms of Service", href: "/terms" }]} />
       <section className="pb-24 md:pb-32">
-        <div className="wrap max-w-3xl space-y-8 text-fog [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_a]:text-amber [&_a]:underline [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6">
+        <div className="wrap max-w-3xl space-y-8 text-graphite [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-coal [&_a]:text-signal-ink [&_a]:underline [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6">
           <div>
             <h2>Using this website</h2>
             <p>You may browse this website and contact us through it. Please do not misuse it, attempt to break into it or send us spam or unlawful content. Projects marked &ldquo;Sample&rdquo; are designs we made to show our work, not client websites.</p>

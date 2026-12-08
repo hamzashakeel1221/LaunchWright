@@ -12,9 +12,9 @@ export function ReviewForm() {
   if (state?.ok) {
     return (
       <div className="panel p-8 text-center">
-        <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-amber to-flame text-white">✓</div>
+        <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-full bg-signal text-white">✓</div>
         <h3 className="text-xl">Review received</h3>
-        <p className="mt-2 text-fog">{state.message}</p>
+        <p className="mt-2 text-graphite">{state.message}</p>
       </div>
     );
   }
@@ -36,7 +36,7 @@ export function ReviewForm() {
               aria-label={`${n} star${n > 1 ? "s" : ""}`}
               onClick={() => setRating(n)}
               onMouseEnter={() => setHover(n)}
-              className="text-amber transition hover:scale-110"
+              className="cursor-pointer text-signal transition hover:scale-110"
             >
               <Star className="h-8 w-8" filled={n <= (hover || rating)} />
             </button>
@@ -52,7 +52,7 @@ export function ReviewForm() {
           <FieldError msg={e.name} />
         </div>
         <div>
-          <label className="label" htmlFor="r-biz">Business name <span className="font-normal text-fog">(optional)</span></label>
+          <label className="label" htmlFor="r-biz">Business name <span className="font-normal text-graphite">(optional)</span></label>
           <input id="r-biz" name="businessName" className="input" maxLength={120} />
         </div>
       </div>
@@ -63,7 +63,7 @@ export function ReviewForm() {
       </div>
       <div className="flex flex-wrap items-center gap-4">
         <button className="btn-primary" disabled={pending}>{pending ? "Sending…" : "Submit review"}</button>
-        <p className="text-sm text-fog">Reviews are checked before they appear on the site.</p>
+        <p className="text-sm text-graphite">Reviews are checked before they appear on the site.</p>
       </div>
     </form>
   );

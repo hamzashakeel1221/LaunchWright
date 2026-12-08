@@ -19,7 +19,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="min-h-screen bg-mist md:grid md:grid-cols-[240px_1fr]">
       <aside className="bg-ink p-4 md:sticky md:top-0 md:h-screen md:p-5">
         <div className="mb-4 flex items-center justify-between md:mb-8">
-          <Link href="/admin"><Logo /></Link>
+          <Link href="/admin"><Logo light /></Link>
         </div>
         <AdminNav
           items={[
