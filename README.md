@@ -43,8 +43,6 @@ npm run dev                   # http://localhost:3000  (admin at /admin)
 
 Pages that show projects and reviews are rendered on demand and kept in Cloudflare's edge cache for about a minute (see `edge-cache.mjs` and `worker.mjs`), so they open instantly and admin changes show up within about a minute. `wrangler.jsonc` points at `worker.mjs`, which wraps the generated OpenNext worker, so run the build before `wrangler deploy`.
 
-`netlify.toml` is kept so the old Netlify deploy keeps working until it is switched off.
-
 ## Quality, security and monitoring
 
 TypeScript strict mode, ESLint, Prettier (Tailwind class sorting), Husky pre-commit hooks, Zod validation,
