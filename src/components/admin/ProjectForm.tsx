@@ -2,6 +2,7 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { saveProject, type ProjectFormState } from "@/app/admin/actions";
+import { CoverPreview } from "./CoverPreview";
 
 type Initial = {
   id?: number;
@@ -19,7 +20,8 @@ const Err = ({ m }: { m?: string }) => (m ? <p className="mt-1 text-sm text-red-
 
 export function ProjectForm({ initial = {} }: { initial?: Initial }) {
   const [state, action, pending] = useActionState<ProjectFormState, FormData>(saveProject, null);
-  const [preview, setPreview] = useState<string | null>(initial.imageId ? `/api/images/${initial.imageId}` : null);
+  const [file, setFile] = useState<File | null>(null);
+  const existingSrc = typeof initial.imageId === "number" ? `/api/images/${initial.imageId}` : null;
   const e = state?.errors ?? {};
 
   return (
@@ -104,20 +106,10 @@ export function ProjectForm({ initial = {} }: { initial?: Initial }) {
           type="file"
           accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
           className="block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
-          onChange={(ev) => {
-            const f = ev.target.files?.[0];
-            setPreview(f ? URL.createObjectURL(f) : initial.imageId ? `/api/images/${initial.imageId}` : null);
-          }}
+          onChange={(ev) => setFile(ev.target.files?.[0] ?? null)}
         />
         <p className="mt-1 text-xs text-muted">JPG, PNG or WebP, up to 4 MB. A wide screenshot (16:10) looks best.</p>
-        {preview && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={preview}
-            alt="Cover preview"
-            className="mt-3 aspect-[16/10] w-full max-w-md rounded-xl border border-line object-cover object-top"
-          />
-        )}
+        <CoverPreview file={file} existingSrc={existingSrc} />
       </div>
       <div className="flex flex-wrap gap-6">
         <label className="flex items-center gap-2 text-sm font-medium">

@@ -24,6 +24,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # ZAP runs first so its report is always produced, even when the grade check below fails.
+      - name: OWASP ZAP baseline scan (passive, safe for production)
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: ${{ env.TARGET }}
+          rules_file_name: .zap/rules.tsv
+          cmd_options: "-a -j"
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: zap-report
+
       - name: Mozilla Observatory (HTTP headers, cookies, TLS)
         run: |
           HOST=$(echo "$TARGET" | sed -E 's#^https?://##; s#/.*$##')
@@ -39,13 +50,3 @@ jobs:
             A+|A|A-|B+|B) ;;
             *) echo "::error::Observatory grade dropped to $GRADE"; exit 1 ;;
           esac
-
-      - name: OWASP ZAP baseline scan (passive, safe for production)
-        uses: zaproxy/action-baseline@v0.15.0
-        with:
-          target: ${{ env.TARGET }}
-          rules_file_name: .zap/rules.tsv
-          cmd_options: "-a -j"
-          allow_issue_writing: false
-          fail_action: false
-          artifact_name: zap-report
