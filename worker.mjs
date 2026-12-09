@@ -1,7 +1,9 @@
-// Cloudflare entry point: the generated OpenNext worker, wrapped with the edge cache and Sentry.
+// Cloudflare entry point: the generated OpenNext worker, wrapped with the http→https redirect,
+// the edge cache and Sentry.
 import * as Sentry from "@sentry/nextjs/cloudflare";
 import openNext from "./.open-next/worker.js";
 import { withEdgeCache } from "./edge-cache.mjs";
+import { withHttpsRedirect } from "./https-redirect.mjs";
 
 export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from "./.open-next/worker.js";
 
@@ -15,5 +17,5 @@ export default Sentry.withSentry(
     // Leave visitor IPs, cookies and form bodies out of error reports.
     dataCollection: { userInfo: false, cookies: false, httpBodies: [] },
   }),
-  withEdgeCache(openNext),
+  withHttpsRedirect(withEdgeCache(openNext)),
 );
