@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
+import { createRequire } from "node:module";
+import path from "node:path";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import { nonPageCsp } from "./src/lib/csp";
+
+const fromRoot = createRequire(path.join(process.cwd(), "package.json"));
+
+// True when OpenNext builds the Cloudflare Worker (open-next.config.ts runs `npm run build:worker`).
+// The Worker gets a slimmer server bundle: see `webpack` below.
+const isWorkerBuild = process.env.npm_lifecycle_event === "build:worker";
 
 // The Content Security Policy for pages is set per request, with a fresh nonce, in
 // src/middleware.ts (see src/lib/csp.ts). API responses get a locked-down policy here.
@@ -26,6 +34,25 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@prisma/client", ".prisma/client"],
   // Project images can be up to 4 MB.
   experimental: { serverActions: { bodySizeLimit: "5mb" } },
+  webpack(config, { isServer, nextRuntime }) {
+    if (isWorkerBuild && isServer && nextRuntime === "nodejs") {
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        // Sentry's Node SDK (OpenTelemetry, module hooks) can't run on Workers and was ~1/3 of the
+        // server bundle. worker.mjs creates the Cloudflare Sentry client; server code only needs
+        // the small fetch-based edge build to report errors through it.
+        "@sentry/nextjs$": path.join(
+          path.dirname(fromRoot.resolve("@sentry/nextjs/package.json")),
+          "build/esm/edge/index.js",
+        ),
+        // The Node Sentry setup is for `next start`; on Workers it would replace worker.mjs's client.
+        [path.join(process.cwd(), "sentry.server.config.ts")]: false,
+        // Workers can't open MySQL TCP connections, so the MariaDB driver (~2 MB) is dead weight there.
+        "@prisma/adapter-mariadb$": path.join(process.cwd(), "src/lib/no-mariadb.ts"),
+      };
+    }
+    return config;
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

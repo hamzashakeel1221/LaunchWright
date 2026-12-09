@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
-import { PrismaTiDBCloud } from "@tidbcloud/prisma-adapter";
+import { PrismaTiDBCloud } from "./tidb-adapter";
 import { cleanDatabaseUrl, mysqlPoolConfig, tidbServerlessUrl } from "./db-url";
 import { logger } from "./logger";
 
