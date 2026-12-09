@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { withSentryConfig } from "@sentry/nextjs/config";
+import { nonPageCsp } from "./src/lib/csp";
 
 const fromRoot = createRequire(path.join(process.cwd(), "package.json"));
 
@@ -9,34 +10,11 @@ const fromRoot = createRequire(path.join(process.cwd(), "package.json"));
 // The Worker gets a slimmer server bundle: see `webpack` below.
 const isWorkerBuild = process.env.npm_lifecycle_event === "build:worker";
 
-const isDev = process.env.NODE_ENV !== "production";
-// Local production builds served over plain http (E2E tests) must not ask browsers to upgrade to
-// https: Safari/WebKit applies that even to localhost and every script would fail to load.
-const servedOverHttp = (process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("http://");
-
-// Content Security Policy. Next.js adds small inline scripts and styles to every page,
-// so 'unsafe-inline' stays on for those; everything else may only load from this site.
-const csp = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https:",
-  "font-src 'self' data:",
-  `connect-src 'self' https://cloudflareinsights.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io${isDev ? " ws:" : ""}`,
-  "media-src 'self'",
-  "worker-src 'self' blob:",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-  "manifest-src 'self'",
-  ...(isDev || servedOverHttp ? [] : ["upgrade-insecure-requests"]),
-].join("; ");
-
+// The Content Security Policy for pages is set per request, with a fresh nonce, in
+// src/middleware.ts (see src/lib/csp.ts). API responses get a locked-down policy here.
 const securityHeaders = [
   // Browsers always use HTTPS for this site and its subdomains, for two years.
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
-  { key: "Content-Security-Policy", value: csp },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -78,6 +56,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      { source: "/api/:path*", headers: [{ key: "Content-Security-Policy", value: nonPageCsp }] },
       // Hero pictures rarely change, so let browsers keep them for a week.
       {
         source: "/hero/:path*",

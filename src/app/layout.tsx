@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { connection } from "next/server";
 import "@fontsource-variable/inter";
 import "@fontsource/sora/600.css";
 import "@fontsource/sora/700.css";
@@ -54,7 +55,10 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Render every page per request, so each one gets the nonce from its own request (see
+  // src/middleware.ts). The Cloudflare edge cache in edge-cache.mjs keeps pages fast anyway.
+  await connection();
   return (
     <html lang="en">
       <body className="font-sans leading-relaxed">{children}</body>
