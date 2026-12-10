@@ -482,20 +482,20 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ============ REVIEWS ============ */}
-      <section className="bg-paper-2 py-20 md:py-28">
-        <div className="wrap">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="eyebrow">Reviews</span>
-            <h2 className="display-md">{reviews.length > 0 ? "What clients say" : "Be one of our first clients"}</h2>
-            {reviewStats.count > 0 && (
-              <p className="mt-4 flex items-center justify-center gap-3 text-graphite">
-                <Stars rating={Math.round(reviewStats.average)} /> {reviewStats.average.toFixed(1)} out of 5 from{" "}
-                {reviewStats.count} review{reviewStats.count === 1 ? "" : "s"}
-              </p>
-            )}
-          </Reveal>
-          {reviews.length > 0 ? (
+      {/* ============ REVIEWS (shown only once real, approved reviews exist) ============ */}
+      {reviews.length > 0 && (
+        <section className="bg-paper-2 py-20 md:py-28">
+          <div className="wrap">
+            <Reveal className="mx-auto max-w-2xl text-center">
+              <span className="eyebrow">Reviews</span>
+              <h2 className="display-md">What clients say</h2>
+              {reviewStats.count > 0 && (
+                <p className="mt-4 flex items-center justify-center gap-3 text-graphite">
+                  <Stars rating={Math.round(reviewStats.average)} /> {reviewStats.average.toFixed(1)} out of 5 from{" "}
+                  {reviewStats.count} review{reviewStats.count === 1 ? "" : "s"}
+                </p>
+              )}
+            </Reveal>
             <div className="-mx-5 mt-12 no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
               {reviews.map((r, i) => (
                 <Reveal key={r.id} delay={i * 80} className="w-[86%] flex-none snap-center md:w-auto">
@@ -503,42 +503,9 @@ export default async function Home() {
                 </Reveal>
               ))}
             </div>
-          ) : (
-            <Reveal className="panel mx-auto mt-12 grid max-w-5xl gap-8 p-7 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-              <div>
-                <h3 className="text-2xl">WebDoorstep is new, and we&apos;re taking on our first clients now.</h3>
-                <p className="mt-4 text-graphite">
-                  That means you get the founder&apos;s full attention on your project. See the quality for yourself in{" "}
-                  <Link href="/projects" className="font-semibold text-signal-ink underline underline-offset-4">
-                    our work
-                  </Link>
-                  , then tell us about your business.
-                </p>
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <Link href="/contact" className="btn-primary">
-                    Get a free quote <ArrowRight />
-                  </Link>
-                  <a href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener" className="btn-outline">
-                    <WhatsApp className="h-4 w-4 text-[#1f9e57]" /> Chat on WhatsApp
-                  </a>
-                </div>
-              </div>
-              <ul className="grid gap-3">
-                {[
-                  "Free quote with no obligation, usually within 24 hours",
-                  "You work directly with the person building your site",
-                  "Mobile-first, fast and SEO-ready from day one",
-                  "2 months of maintenance included free after launch",
-                ].map((t) => (
-                  <li key={t} className="flex items-start gap-3 rounded-xl bg-paper-2 p-4">
-                    <Check className="mt-0.5 h-5 w-5 flex-none text-emerald-600" /> <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       {/* ============ ABOUT ============ */}
       <section id="about" className="scroll-mt-20 py-20 md:py-28">
