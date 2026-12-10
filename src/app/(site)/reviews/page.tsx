@@ -63,8 +63,8 @@ export default async function ReviewsPage() {
             </div>
           ) : (
             <div className="panel p-10 text-center text-graphite">
-              We&apos;re a new studio, so there are no reviews yet. If we&apos;ve built a website for you, we&apos;d
-              love to hear how it went below.
+              Reviews appear here after we check them. If we&apos;ve built a website for you, we&apos;d love to hear how
+              it went below.
             </div>
           )}
         </div>
