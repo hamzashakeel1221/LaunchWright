@@ -76,7 +76,7 @@ Better Stack alternative: <https://betterstack.com/uptime> → Sign in with Goog
 4. TiDB Cloud also keeps its own automatic daily snapshots (cluster → Backup); leave those on.
 
 Restore: download the artifact, then
-`gpg --decrypt webdoorstep-*.sql.gz.gpg | gunzip | mysql -h HOST -P 4000 -u USER -p --ssl-mode=VERIFY_IDENTITY DBNAME`.
+`gpg --decrypt webdoorstep-*.sql.gz.gpg | gunzip | mysql -h HOST -P 4000 -u USER -p --ssl-mode=VERIFY_IDENTITY --ssl-ca=/etc/ssl/certs/ca-certificates.crt DBNAME`.
 
 ### 5. SonarQube Cloud (code quality) — free for public repositories
 

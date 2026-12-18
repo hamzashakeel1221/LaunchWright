@@ -2,7 +2,8 @@
 # Daily MySQL backup: mysqldump -> gzip -> AES-256 encryption (gpg), keeping the last N days.
 #
 # Usage:   DATABASE_URL=... BACKUP_PASSPHRASE=... bash scripts/backup-db.sh [output-dir]
-# Restore: gpg --decrypt backup.sql.gz.gpg | gunzip | mysql -h HOST -P PORT -u USER -p DBNAME
+# Restore: gpg --decrypt backup.sql.gz.gpg | gunzip | mysql -h HOST -P PORT -u USER -p --ssl-ca=/etc/ssl/certs/ca-certificates.crt DBNAME
+# Set DB_SSL_CA to use a specific CA file for TLS.
 #
 # Runs every night from .github/workflows/db-backup.yml. On your own server you can use cron instead:
 #   15 3 * * * cd /path/to/site && set -a && . ./.env && set +a && bash scripts/backup-db.sh /var/backups/webdoorstep
@@ -41,7 +42,16 @@ chmod 600 "$CNF"
   echo "port=$DB_PORT"
   echo "user=$DB_USER"
   echo "password=\"$DB_PASS\""
-  if [ "$DB_TLS" = 1 ]; then echo "ssl-mode=VERIFY_IDENTITY"; fi
+  if [ "$DB_TLS" = 1 ]; then
+    echo "ssl-mode=VERIFY_IDENTITY"
+    # VERIFY_IDENTITY needs a CA file; use the system's trusted roots (TiDB Cloud uses a public CA).
+    for ca in "${DB_SSL_CA:-}" /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt /etc/ssl/cert.pem; do
+      if [ -n "$ca" ] && [ -f "$ca" ]; then
+        echo "ssl-ca=$ca"
+        break
+      fi
+    done
+  fi
 } > "$CNF"
 
 echo "Backing up database '$DB_NAME' on $DB_HOST:$DB_PORT ..."
