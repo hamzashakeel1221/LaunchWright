@@ -24,8 +24,9 @@ eval "$(node -e '
   const q = (s) => "'"'"'" + String(s).replace(/'"'"'/g, "'"'"'\\'"'"''"'"'") + "'"'"'";
   let db = decodeURIComponent(u.pathname.slice(1));
   if ((u.hostname === "tidbcloud.com" || u.hostname.endsWith(".tidbcloud.com")) && (!db || ["sys","mysql","information_schema","performance_schema"].includes(db.toLowerCase()))) db = "test";
-  const tls = (u.hostname === "tidbcloud.com" || u.hostname.endsWith(".tidbcloud.com")) || /ssl/i.test(u.search);
-  console.log(`DB_HOST=${q(u.hostname)} DB_PORT=${q(u.port || 3306)} DB_USER=${q(decodeURIComponent(u.username))} DB_PASS=${q(decodeURIComponent(u.password))} DB_NAME=${q(db)} DB_TLS=${tls ? 1 : 0}`);
+  const isTidb = u.hostname === "tidbcloud.com" || u.hostname.endsWith(".tidbcloud.com");
+  const tls = isTidb || /ssl/i.test(u.search);
+  console.log(`DB_HOST=${q(u.hostname)} DB_PORT=${q(u.port || 3306)} DB_USER=${q(decodeURIComponent(u.username))} DB_PASS=${q(decodeURIComponent(u.password))} DB_NAME=${q(db)} DB_TLS=${tls ? 1 : 0} DB_TIDB=${isTidb ? 1 : 0}`);
 ')"
 
 mkdir -p "$OUT_DIR"
@@ -55,8 +56,16 @@ chmod 600 "$CNF"
 } > "$CNF"
 
 echo "Backing up database '$DB_NAME' on $DB_HOST:$DB_PORT ..."
+# TiDB Cloud doesn't support the savepoints mysqldump's --single-transaction relies on, so there we
+# skip table locks instead (TiDB ignores LOCK TABLES anyway). Plain MySQL keeps a consistent snapshot.
+if [ "$DB_TIDB" = 1 ]; then
+  CONSISTENCY=(--skip-lock-tables)
+else
+  CONSISTENCY=(--single-transaction)
+fi
+
 mysqldump --defaults-extra-file="$CNF" \
-  --single-transaction --quick --routines --triggers --hex-blob \
+  "${CONSISTENCY[@]}" --quick --routines --triggers --hex-blob \
   --no-tablespaces --set-gtid-purged=OFF --column-statistics=0 \
   "$DB_NAME" \
   | gzip -9 \
