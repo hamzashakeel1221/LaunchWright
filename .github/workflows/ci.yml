@@ -54,7 +54,7 @@ jobs:
       # SonarQube Cloud scan. Runs only once the SONAR_TOKEN secret is added (see docs/production-setup.md).
       - name: SonarQube Cloud scan
         if: ${{ env.SONAR_TOKEN != '' }}
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
 
   e2e:
     name: Build + Playwright E2E (MySQL)
